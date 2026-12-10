@@ -1,0 +1,129 @@
+﻿@using Microsoft.Extensions.Options
+@using Svel.ConfigurationST.MainWebUiApp.Settings
+@inject IOptions<ProTransApiResources> _apiResources;
+@inject IOptions<ConfiguratorApiResources> _apiResourcesConf;
+<!DOCTYPE html>
+<html lang="en" style="height: 100%">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Cache-Control" content="no-store">
+
+    <title>Configuration</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/lib/architect-ui/main.css" />
+    <link rel="stylesheet" href="~/lib/daterangepicker/daterangepicker.css" />
+
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/pages-partial-styles/crm/crm-theme.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/pages-partial-styles/crm/crm-table.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/pages-partial-styles/crm/crm-journal.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/pages-partial-styles/crm/crm-tab-panels.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/pages-partial-styles/crm/crm-process-widget.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/pages-partial-styles/crm/crm-materials-modal.css" asp-append-version="true" />
+    <link rel="icon" type="image/png" href="~/free-icon-electronics-8896475(1).png" sizes="512x512">
+    <script>
+            
+    </script>
+</head>
+<body style="height: 100%">
+    @*TODO: переверстать основную структуру контейнеров, а то съезжает футер*@
+    <div id="app-conf" class="container-fluid" style="height: 100%">
+        <main role="main" style="height: 100%">
+            @RenderBody()
+        </main>
+    </div>
+
+    <script type="text/javascript">
+        console.log('[ConfigurationST UI] build 2026-12-07');
+        window.__CONF_INITIAL_PAGE__ = document.getElementById('conf_partial')?.dataset?.initialPage || 'application-tables';
+        var apiResourcesConf = {
+            ApplicationTables: '@_apiResourcesConf.Value.ApplicationTables',
+            IntegrationZK: '@_apiResourcesConf.Value.IntegrationZK',
+            OptionsConstructor: '@_apiResourcesConf.Value.OptionsConstructor',
+            IntegrationCalc: '@_apiResourcesConf.Value.IntegrationCalc',
+        };
+        var apiResources = {
+            CrmRequests: '@_apiResources.Value.CrmRequests',
+            CrmRequestsProcess: '@_apiResources.Value.CrmRequestsProcess',
+            UsersAndRoles: '@_apiResources.Value.UsersAndRoles',
+            IdentityNtlm: '@_apiResources.Value.IdentityNtlm',
+            CompResult: '@_apiResources.Value.CompResult',
+            Directories: '@_apiResources.Value.Directories',
+            AppMainMenu: '@_apiResources.Value.AppMainMenu',
+            OutputDocs: '@_apiResources.Value.OutputDocs',
+            ParamsInfo: '@_apiResources.Value.ParamsInfo',
+            SeriesTransformer: '@_apiResources.Value.SeriesTransformer',
+        };
+        console.log(apiResources);
+        console.log(apiResourcesConf);
+    </script>
+
+    @* подключаем либу moment до importmap, чтобы сделать его глобальным *@
+    <script src="/lib/moment/moment-with-locales.js"></script>
+    @{
+        var importMapJson = @"{
+        ""imports"": {
+            ""vue"": ""/lib/vue/vue.esm-browser.js"",
+            ""moment"": ""/lib/moment/moment-with-locales.js""
+        }
+    }";
+    }
+    @Html.Raw("<script type=\"importmap\">" + importMapJson + "</script>")
+
+    @* настройка хранилищ общих данных ProTrans для модулей ES 6 *@
+    <script type="module">
+        import { ApiResourcesStore as apiResources } from '/js/stores/ProTransApiResources.js';
+        apiResources.loadResources({
+        CrmRequests: '@_apiResources.Value.CrmRequests',
+        CrmRequestsProcess: '@_apiResources.Value.CrmRequestsProcess',
+        UsersAndRoles: '@_apiResources.Value.UsersAndRoles',
+        IdentityNtlm: '@_apiResources.Value.IdentityNtlm',
+        CompResult: '@_apiResources.Value.CompResult',
+        Directories: '@_apiResources.Value.Directories',
+        AppMainMenu: '@_apiResources.Value.AppMainMenu',
+        OutputDocs: '@_apiResources.Value.OutputDocs',
+        ParamsInfo: '@_apiResources.Value.ParamsInfo',
+        SeriesTransformer: '@_apiResources.Value.SeriesTransformer',
+        });
+        window.ProTransApiResources = apiResources;
+    </script>
+
+    <partial name="_BaseLibsScripts.cshtml" />
+    <script src="~/lib/sweetalert2/sweetalert2.all.min.js" asp-append-version="true"></script>
+
+    @* Обновленные базовые классы общих типов *@
+    <script src="~/js/pro-trans-core/basics/magnet-wire-packet.js" asp-append-version="true"></script>
+    <script src="~/js/pro-trans-core/v5/comp-ctx/ctx.http.js" asp-append-version="true"></script>
+    @* набор специализированных объектов для типизации некоторых справочников от КО *@
+    <partial name="ProTransScripts/_ProTransCtx_BaseTypes_alfa.cshtml" />
+
+    <partial name="ProTransScripts/_ProTransCtx_Common.cshtml" />
+    <script src="~/js/app-http-clients.js" asp-append-version="true"></script>
+    <script src="~/js/pro-trans-core/js-toastr-messaging/toastr-msg-service.js" asp-append-version="true"></script>
+    <script src="~/js/pro-trans-core/comp-ctx-v4/events/default-svc.js" asp-append-version="true"></script>
+
+    <partial name="_PagesTypesScripts.cshtml" />
+
+    @* CTX v5 + монтирование Vue-приложения конфигуратора *@
+    <script type="module">
+    import { versionedImport } from '/js/utils.js';
+    const v_builderMainConf = versionedImport('/js/configurator/conf.ctx.builder.js');
+    const { ConfiguratorCtxBuilder_Main } = await import(v_builderMainConf);
+    const v_app_new_instance = versionedImport('/js/appConf.js');
+    const { app_new_instance } = await import(v_app_new_instance);
+
+    window.ConfiguratorCompCtx = await ConfiguratorCtxBuilder_Main.BuildCtx(window.apiResourcesConf);
+    console.log('SCRIPT ENDS');
+    console.log('new Window');
+
+    const appView = app_new_instance.mount('#app-conf');
+    </script>
+    @* @RenderSection("Scripts", required: false)
+    <script type="text/javascript">
+        //!? Финальная точка сборки приложения, монтируем к UI
+        var appView = null;
+        appView = app_new_instance.mount('#app');
+    </script> *@
+</body>
+</html>

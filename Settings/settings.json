@@ -1,0 +1,47 @@
+﻿{
+  "CORS": {
+    "PolicyName": "ProTransCors",
+    "AllowedOrigins": [
+      "http://ekb-protrans:1000",
+      "http://ekb-protrans:1100",
+      "http://localhost:1100",
+      "http://ekb-protrans",
+      "http://ekb-protrans:80",
+      "https://protrans.svelnet.com/api",
+      "https://protrans-dev.svelnet.com",
+      "https://protrans.svelnet.com/dev/api",
+      "https://ekb-protrans.svelnet.com"
+    ]
+  },
+  "IntegratedApiResources": {
+    "XmlStorageItemsInfo": "http://57-reports-1:1010/svel-intgr-api/v1/"
+  },
+  "_1a": "Базовый URL шины (SvelBus) для обмена с системой Заказчик (fallback в коде: http://web63test:8080/RoutingService)",
+  "ZakazchikBus": {
+    "BaseUrl": "http://web63test:8080/RoutingService"
+  },
+  "_1": "Настройки для сервиса уведомлений пользователей по email из ProTrans",
+  "EmailNotification": {
+    "SmtpHost": "mail.svel.ru",
+    "SmtpPort": 587,
+    "SmtpUser": "svelnet\\sys.protrans",
+    "SmtpPassword": "YnxPTUFlcSUTe7BgzBUZ",
+    "ServiceEmail": "protrans@svel.ru",
+    "_2": "Программистам из списка ниже, отправляются уведомления об ошибках при приеме заявки CRM, и ошибках в процессе движения заявки",
+    "Programmers": [
+      "gusevae@svel.ru"
+    ]
+  },
+  "CrmRequests": {
+    "Commands": {
+      "AssignOrChangeReviewerCommand": {
+        "AllowedRoles": [ "Распределитель", "Исполнитель" ],
+        "RolesToNotify": [ "Исполнитель" ]
+      },
+      "AssignOrChangeExecutorCommand": {
+        "AllowedRoles": [ "Распределитель" ],
+        "RolesToNotify": [ "Исполнитель" ]
+      }
+    }
+  }
+}

@@ -1,0 +1,70 @@
+﻿<div class="mb-1 card">
+    <div class="card-body card-params-block">
+        <div class="row ml-1 mr-1 mt-3">
+            <div class="col">
+                <ul class="tabs-animated-shadow nav-justified tabs-animated nav">
+                    <li class="nav-item  mb-0">
+                        <a role="tab" class="nav-link active" id="tab-c-0" data-toggle="tab" href="#tab-animated-0">
+                            <span>Выбранные ОВ с конфигурциями</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="tab-content">
+            <div class="tab-pane active" role="tabpanel">
+                <div class="container-fluid p-0">
+                    <table class="mb-0 table table-sm table-hover crm-table">
+                        <thead>
+                            <tr>
+                                <th>Номер ОВ</th>
+                                <th>Имеющиеся опции</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template v-for="(ov, index) in selectedConfigurations">
+                                <tr>
+                                    <td style="padding:0.1rem 0.3rem">{{ ov.NumberOV }}</td>
+                                    <td style="padding:0.1rem 0.3rem">{{ getShortInfo(ov) }}</td>
+                                    <td style="padding:0.1rem 0.3rem">
+                                        <div role="group" class="btn-group-sm btn-group btn-group-toggle" data-toggle="buttons">
+                                            <button v-on:click="ov.isInfoVisible = !ov.isInfoVisible" type="button" class="btn-shadow btn btn-info btn-sm"
+                                                    data-toggle="tooltip" data-placement="top"
+                                                    title="Открыть блок с дополнительной информацией">
+                                                <i class="fa fa-fw m-2"></i>
+                                            </button>
+                                        </div>
+                                        <div role="group" class="btn-group-sm btn-group btn-group-toggle" data-toggle="buttons">
+                                            <button v-on:click="removeToSelectedConfigurations(ov)" type="button" 
+                                                    class="btn-shadow btn btn-alternate btn-sm"
+                                                    data-toggle="tooltip" data-placement="top"
+                                                    title="Убрать из списка">
+                                                <i class="pe-7s-back m-2"> </i>
+                                                @* <i class="pe-7s-trash m-2"></i> *@
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <partial name="_OptionsConstructor_ListConf.cshtml" />
+
+                            </template>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<datalist :id="`options-ov`">
+    <option v-for="param in compCtx.Configurations">
+        {{ param.productName }}
+    </option>
+</datalist>
+@* <input :list="`apliT-option-${typeParam.id}-0`"
+       class="form-control form-control-sm h-auto">
+<datalist :id="`apliT-option-${typeParam.id}-0`">
+    <option v-for="param in typeParam.params">
+        {{ param.value }}
+    </option>
+</datalist> *@

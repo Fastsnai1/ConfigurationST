@@ -1,0 +1,11 @@
+/* CRM page tokens. Shared by journal, tables, tech-spec and process widget. */
+
+:root {
+    --crm-line: #85c1e9;
+    --crm-line-strong: #85c1e9;
+    --crm-line-soft: #d4e6f7;
+    --crm-ink-muted: #5d6d7e;
+    --crm-info-icon: #5dade2;
+    --crm-control-height: 25px;
+    --crm-cell-input-height: 27px;
+}

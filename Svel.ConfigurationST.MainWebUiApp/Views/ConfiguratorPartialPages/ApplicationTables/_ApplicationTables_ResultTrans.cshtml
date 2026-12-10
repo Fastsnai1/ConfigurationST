@@ -1,0 +1,89 @@
+﻿<table class="mb-0 table table-sm table-bordered table-bordered-param-block">
+    <thead style="position: sticky; top: 0">
+        <tr>
+            <td class="info-cell text-center" colspan="42" style="background-color: #7FC7FF">
+                <b>Скомплектованный трансформатор</b>
+            </td>
+        </tr>
+    </thead>
+    <tbody class="teble-conf-result">
+        <tr id="conf-result-status">
+            <td class=" text-left" colspan="6">
+                Статус продукта:<b> {{ getStatus() }}</b>
+                Цена:<b> {{ getToUIFullPrice() }}</b>
+            </td>
+        </tr>
+        <tr>
+            <td class="text-center bold-text">Тип трансформатора</td>
+            <td style="border-right: 1px solid #85C1E9" class="text-center bold-text">{{ getBaseParams().CompoundName }}</td>
+            <td >Номер ОВ</td>
+            <td style="border-right: 1px solid #85C1E9" class="text-center bold-text">{{ getBaseParams().NumberOV }}</td>
+            <td >Номер ТС</td>
+            <td class="text-center bold-text">{{ getBaseParams().NumberTS }}</td>
+        </tr>
+        <tr >
+            <td >Класс эфект.</td>
+            <td style="border-right: 1px solid #85C1E9" class="text-center bold-text">{{ getBaseParams().ClassEffect }}</td>
+            <td >Частота</td>
+            <td  style="border-right: 1px solid #85C1E9" class="text-center bold-text">{{ getBaseParams().Frequency }}</td>
+            <td >Мощность</td>
+            <td class="text-center bold-text">{{ getBaseParams().Power }}</td>
+        </tr>
+        <tr >
+            <td >Первичное напряжение</td>
+            <td style="border-right: 1px solid #85C1E9" class="text-center bold-text">{{ compCtx.ApplicationTableFilters.anyVoltageHVW(getBaseParams(), getBaseParams().GroupTrans) }}</td>
+            <td >Вторичное напряжение</td>
+            <td style="border-right: 1px solid #85C1E9" class="text-center bold-text">{{ compCtx.ApplicationTableFilters.anyVoltageLVW(getBaseParams(), getBaseParams().GroupTrans) }}</td>
+            <td >Группа транс.</td>
+            <td class="text-center bold-text">{{ getBaseParams().GroupTrans }}</td>
+        </tr>
+        <tr >
+            <td >Количество фаз</td>
+            <td  style="border-right: 1px solid #85C1E9" class="text-center bold-text">{{ getBaseParams().PhasesQuantity }}</td>
+            <td >Группа подключения</td>
+            <td  style="border-right: 1px solid #85C1E9" class="text-center bold-text">{{ getBaseParams().ConnectionGroup }}</td>
+            <td>Название рег.</td>
+            <td class="text-center bold-text">{{ getBaseParams().RegulationFull }}</td>
+        </tr>
+        <tr >
+            <td>Тип рег.</td>
+            <td style="border-right: 1px solid #85C1E9" class="text-center bold-text">{{ getBaseParams().TypeReg }}</td>
+            <td >Материалы обмоток</td>
+            <td  style="border-right: 1px solid #85C1E9" class="text-center bold-text">{{ getBaseParams().WindingsMaterialFull }}</td>
+            <td>UK</td>
+            <td  class="text-center bold-text">{{ getBaseParams().UK }}</td>
+        </tr>
+        <tr >
+            <td>Комплект выводных шин</td>
+            <td style="border-right: 1px solid #85C1E9" class="text-center bold-text">{{ Conf_BL_Api.convertBoolUi(getBaseParams().SetLVoutputBars) }}</td>
+            <td>Класс нагревостойкости</td>
+            <td style="border-right: 1px solid #85C1E9" class="text-center bold-text">{{ getBaseParams().TemperatureClasscode }}</td>
+            <td >IP</td>
+            <td class="text-center bold-text">{{ getBaseParams().IP }}</td>
+        </tr>
+        <tr >
+            <td>Ввод НН</td>
+            <td style="border-right: 1px solid #85C1E9" class="text-center bold-text">{{ getBaseParams().ExecutionLVW }}</td>
+            <td>Ввод ВН</td>
+            <td style="border-right: 1px solid #85C1E9" class="text-center bold-text">{{ getBaseParams().ExecutionHVW }}</td>
+            <td >Тип БКТ</td>
+            <td class="text-center bold-text">{{ compCtx.ApplicationTableFilters.TypeBKT }}</td>
+        </tr>
+        <tr >
+            <td >ШТЗ</td>
+            <td style="border-right: 1px solid #85C1E9" class="text-center bold-text">{{ Conf_BL_Api.convertBoolUi(compCtx.ApplicationTableFilters.ThermalProtectionCabinet) }}</td>
+            <td >Вентиляция</td>
+            <td  style="border-right: 1px solid #85C1E9" class="text-center bold-text">{{ compCtx.ApplicationTableFilters.Ventilation }}</td>
+            <td>Катки</td>
+            <td class="text-center bold-text">{{ Conf_BL_Api.convertBoolUi(compCtx.ApplicationTableFilters.Rinks) }}</td>
+        </tr>
+        <tr >
+            <td >OПН</td>
+            <td style="border-right: 1px solid #85C1E9" class="text-center bold-text">{{ Conf_BL_Api.convertBoolUi(compCtx.ApplicationTableFilters.OPN) }}</td>
+            <td >Предохранитель</td>
+            <td style="border-right: 1px solid #85C1E9" class="text-center bold-text">{{ Conf_BL_Api.convertBoolUi(compCtx.ApplicationTableFilters.Fuse) }}</td>
+            <td >Виброигасители</td>
+            <td class="text-center bold-text">{{ Conf_BL_Api.convertBoolUi(compCtx.ApplicationTableFilters.VibrationIsolators) }}</td>
+        </tr>
+    </tbody>
+</table>

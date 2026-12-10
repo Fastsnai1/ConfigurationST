@@ -1,0 +1,14 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Svel.ConfigurationST.DAL\Svel.ConfigurationST.DAL.csproj" />
+    <ProjectReference Include="..\Svel.Integration.Zacazchik.Models\Svel.Integration.Zacazchik.Models.csproj" />
+  </ItemGroup>
+
+</Project>

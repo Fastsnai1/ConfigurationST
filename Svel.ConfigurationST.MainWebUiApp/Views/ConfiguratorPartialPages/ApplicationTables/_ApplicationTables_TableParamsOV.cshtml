@@ -1,0 +1,106 @@
+﻿<table class="mb-0 table table-sm table-bordered table-bordered-param-block">
+    <thead style="position: sticky; top: 0" class="teble-conf-view">
+        <tr style="background-color: white; white-space: nowrap;">
+            <th scope="col">Тип трансформатора</th>
+            <th scope="col">Номер ОВ</th>
+            <th scope="col">Номер трансформатора</th>
+            <th scope="col">Номер заявки</th>
+            <th scope="col">Цена</th>
+            <th scope="col" title="Срок действия цены">Срок действия ц.</th>
+            <th scope="col" title="Имя класса эффекта">Имя класса эфф.</th>
+            <th scope="col" title="Частота">F</th>
+            <th scope="col" title="Мощность">P</th>
+            <th scope="col" title="Полная мощность">S</th>
+            <th scope="col" title="Первичное напряжение">U ВН</th>
+            <th scope="col" title="Вторичное напряжение">U НН</th>
+            <th scope="col" title="Группа трансформаторов">Группа Т</th>
+            <th scope="col" title="Количество фаз">Кол-во фаз</th>
+            <th scope="col" title="Группа подключения">Группа подкл.</th>
+            @* <th scope="col" title="Материал обмотки ВН">Мат. обм. ВН</th>
+            <th scope="col" title="Материал обмотки НН">Мат. обм. НН</th> *@
+            <th scope="col" title="Полное название материала обмотки">Название мат. обм.</th>
+            @* <th scope="col" title="Количество параллельных обмоток ВН">Кол-во пар. обм. ВН</th>
+            <th scope="col" title="Количество параллельных обмоток НН">Кол-во пар. обм. НН</th> *@
+            <th scope="col" title="Ввод ВН">Ввод ВН</th>
+            <th scope="col" title="Ввод НН">Ввод НН</th>
+            <th scope="col">UK</th>
+            <th scope="col">PXX</th>
+            <th scope="col">PKZ</th>
+            <th scope="col">IXX</th>
+            <th scope="col">IP</th>
+            <th scope="col" title="Тип рег.">Тип рег.</th>
+            @* <th scope="col" title="Количество ступеней PBV вверх">Кол-во ступеней PBV ↑</th> *@
+            @* <th scope="col" title="Количество ступеней PBV вниз">Кол-во ступеней PBV ↓</th> *@
+            @* <th scope="col" title="Процент PBV">% PBV</th> *@
+            <th scope="col" title="Полное название регулирования">Название рег.</th>
+            @* <th scope="col" title="Длина">L</th>
+            <th scope="col" title="Ширина">W</th>
+            <th scope="col" title="Высота">H</th> *@
+            <th scope="col" title="Габаритные размеры (Length x Width x Height)">Габариты (L x W x H)</th>
+            <th scope="col" title="Класс нагревостойкости">t</th>
+            <th scope="col" title="Сейсмостойкость">Сейс.</th>
+            <th scope="col" title="Тип БКТ">Тип БКТ</th>
+            <th scope="col">ШТЗ</th>
+            @* <th scope="col" title="Тип вентиляции (код)">Тип вент. (код)</th> *@
+            <th scope="col" title="Имя вентиляции">Имя вент.</th>
+            <th scope="col">OПН</th>
+            <th scope="col" title="Предохранитель">Пред.</th>
+            <th scope="col" title="Виброигасители">Виброгасители</th>
+            <th scope="col">Катки</th>
+        </tr>
+    </thead>
+    <tbody class="teble-conf-result">
+        <template v-for="element in compCtx.Dir_CT_View">
+            <tr :class="{ selected: isRowSelected(element), 'close-elemet': !isCanSelectedOV(element) }"
+                v-on:click="toggleRowSelection(element)" style="white-space: nowrap;">
+                <td>{{ element.TypeTransformer }}</td>
+                <td>{{ element.NumberOV }}</td>
+                <td>{{ element.NumberTS }}</td>
+                <td>{{ element.RequestNumber }}</td>
+                <td :class="{ 'bg-secses': isPricePeriodEnd(element.PriceValidPeriod, element.Price) }">{{ element.Price }}</td>
+                <td :class="{ 'bg-secses': isPricePeriodEnd(element.PriceValidPeriod, element.Price) }">{{ Conf_BL_Api.input.convertShortDateString(element.PriceValidPeriod) }}</td>
+                <td>{{ element.ClassEffect }}</td>
+                <td>{{ element.Frequency }}</td>
+                <td>{{ element.Power }}</td>
+                <td>{{ element.PowerFull }}</td>
+                <td>{{ element.VoltagePrimary }}</td>
+                <td>{{ element.VoltageSecondary }}</td>
+                <td>{{ element.GroupTrans }}</td>
+                <td>{{ element.PhasesQuantity }}</td>
+                <td>{{ element.ConnectionGroup }}</td>
+                @* <td>{{ element.windingsMaterialHVW }}</td>
+        <td>{{ element.windingsMaterialLVW }}</td> *@
+                <td>{{ element.WindingsMaterialFull }}</td>
+                @* <td>{{ element.parallelCoilsQuantityHVW }}</td>
+        <td>{{ element.parallelCoilsQuantityLVW }}</td> *@
+                <td class="truncated-ceil" style="max-width: 120px;"> <span style="max-width: 120px;" class="truncated">{{ element.ExecutionHVW }}</span></td>
+                <td class="truncated-ceil" style="max-width: 120px;"><span style="max-width: 120px;" class="truncated">{{ element.ExecutionLVW }}</span></td>
+                <td>{{ element.UK }}</td>
+                <td>{{ element.PXX }}</td>
+                <td>{{ element.PKZ }}</td>
+                <td>{{ element.IXX }}</td>
+                <td>{{ element.IP }}</td>
+                <td>{{ element.TypeReg }}</td>
+                @* <td>{{ element.PBV_steps_UP }}</td>
+        <td>{{ element.PBV_steps_DOWN }}</td> *@
+                @* <td>{{ element.PBV_percent }}</td> *@
+                <td>{{ element.RegulationFull }}</td>
+                @* <td>{{ element.length }}</td>
+        <td>{{ element.width }}</td>
+        <td>{{ element.height }}</td> *@
+                <td>{{ element.LWH }}</td>
+                <td>{{ element.TemperatureClasscode }}</td>
+                <td>{{ element.SeismicStability }}</td>
+                <td class="truncated-ceil"><span class="truncated">{{ element.TypeBKT }}</span></td>
+                <td>{{ Conf_BL_Api.convertBoolUi(element.ThermalProtectionCabinet) }}</td>
+                @* <td>{{ element.typeOfVentilation }}</td> *@
+                <td>{{ element.Ventilation }}</td>
+                <td>{{ Conf_BL_Api.convertBoolUi(element.OPN) }}</td>
+                <td>{{ Conf_BL_Api.convertBoolUi(element.Fuse) }}</td>
+                <td>{{ Conf_BL_Api.convertBoolUi(element.VibrationIsolators) }}</td>
+                <td>{{ Conf_BL_Api.convertBoolUi(element.Rinks) }}</td>
+            </tr>
+
+        </template>
+    </tbody>
+</table>

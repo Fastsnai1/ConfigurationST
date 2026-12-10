@@ -1,0 +1,30 @@
+/* Journal tab: top filters and scrollable request list. */
+
+.crm-journal-scroll {
+    max-height: min(70vh, calc(100vh - 14rem));
+    overflow: auto;
+}
+
+.crm-journal-scroll .crm-table {
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.crm-journal-scroll .crm-table > thead {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+}
+
+.crm-journal-scroll .crm-table > thead > tr > th {
+    background-color: #fff;
+}
+
+.crm-journal-process-btn {
+    min-width: 26px;
+    max-width: 28px;
+    padding: 0 5px !important;
+    font-weight: 700;
+    font-size: 12px;
+    line-height: 1.2;
+}

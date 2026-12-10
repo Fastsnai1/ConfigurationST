@@ -1,0 +1,115 @@
+﻿<table class="mb-0 table table-sm table-hover table-bordered-param-block">
+    <tbody>
+        <tr class="d-flex">
+            <td class="col info-cell text-center" style="background-color: #7FC7FF">
+                <b>Базовые параметры</b>
+            </td>
+        </tr>
+        <tr class="d-flex">
+            <td class="col-8 info-cell">
+                Номер ОВ для поиска
+            </td>
+
+            <td class="col-4 info-cell">
+                <input type="text" class="form-control form-control-sm h-auto"
+                       v-on:change="getFiltredList()"
+                       v-model="compCtx.ApplicationTableFilters.numberOvInput">
+            </td>
+        </tr>
+        <tr class="d-flex">
+            <td class="col-8 info-cell">
+                Номер TС для поиска
+            </td>
+
+            <td class="col-4 info-cell">
+                <input type="text" class="form-control form-control-sm h-auto"
+                       v-on:change="getFiltredList()"
+                       v-model="compCtx.ApplicationTableFilters.numberTSInput">
+            </td>
+        </tr>
+        <tr class="d-flex">
+            <td class="col-8 info-cell">
+                Номер Заявки
+            </td>
+
+            <td class="col-4 info-cell">
+                <input type="text" class="form-control form-control-sm h-auto"
+                       v-on:change="getFiltredList()"
+                       v-model="compCtx.ApplicationTableFilters.numberRequestCRMInput">
+            </td>
+        </tr>
+
+        <template v-for="typeParam in compCtx.Dir_ApplicationTables">
+            <tr class="d-flex" v-if="isLineTypeParamVisible(typeParam)">
+                <td class="col-5 info-cell">
+                    {{ typeParam.name }} {{ typeParam.measurementUnit }} 
+                    <b style="color: red">{{ isRequiredParameter(typeParam.isRequiredParameter) }}</b>
+                </td>
+                <td class="col-3 info-cell">
+                    <input v-if="inputParamsShow(typeParam)" class="form-control form-control-sm h-auto"
+                           v-on:change="getFiltredList()"
+                           v-model="compCtx.InputParams[typeParam.name]" />
+                </td>
+                <td class="col-4 info-cell">
+                    <input v-if="typeParam.isInputParam" class="form-control form-control-sm h-auto"
+                           v-on:change="getFiltredList()"
+                           v-model="compCtx.InputParams[typeParam.name]" />
+                    <select v-if="!typeParam.isInputParam"
+                            class="form-control-sm form-control p-0"
+                            v-on:change="updateAvailableOptions(typeParam)"
+                            v-model="compCtx.SelectedParams[typeParam.name]">
+                        <option value="" selected></option>
+                        <option v-for="param in getAvailableOptionsToTypeParams(typeParam.id)" :value="`${param.id}`">
+                            {{ getSelectParam(param.id) }}
+                        </option>
+                    </select>
+                </td>
+
+            </tr>
+
+        </template>
+        <tr class="d-flex">
+            <td class="col info-cell text-center" style="background-color: #7FC7FF">
+                <b>Доп. комплектация</b>
+            </td>
+        </tr>
+        <template v-for="optionType in compCtx.OptionConstBlocks.optionType">
+            <tr class="d-flex" v-if="optionType.isVisoble">
+                <td class="col-6 info-cell">
+                    {{ optionType.name }} {{ getPriceOption(optionType.name, null, optionType.isBool) }}
+                </td>
+                <td class="col-1 info-cell" style="text-align: center; vertical-align: middle;">
+                    <i v-if="isMabyOption(optionType.name)" class="pe-7s-check"
+                       style="font-size: 17px;"> </i> 
+                </td>
+                <td class="col-5 info-cell">
+                    <select v-if="!optionType.isBool"
+                            class="form-control-sm form-control p-0"
+                            v-on:change="sortedListOV()"
+                            v-model="compCtx.SelectedOptions[optionType.name]">
+                        @* <option value="" selected v-if="!isNotNuulSelectOption(optionType.name)">Нет</option> *@
+                        <option v-for="optionName in optionType.optionNames" :value="`${optionName.name}`">
+                            {{ isMabyOptionCategory(optionType.name, optionName.name) }}{{ getSelectOption(optionName.id, optionType.name) }} {{ getPriceOption(optionType.name, optionName.name, optionType.isBool) }}
+                        </option>
+                    </select>
+                    <input type="checkbox" name="item1" :id="`optionType.name`"
+                           class="form-control form-control-sm h-auto"
+                           v-if="optionType.isBool"
+                           v-on:change="updateBoolZip(optionType)"
+                           @* v-on:change="addToSelectedConfigurations(element)" *@
+                           v-model="optionType.isSelect">
+                </td>
+            </tr>
+
+        </template>
+
+    </tbody>
+</table>
+
+@* <input :list="`apliT-option-${typeParam.id}-0`"
+       class="form-control form-control-sm h-auto">
+<datalist :id="`apliT-option-${typeParam.id}-0`">
+    <option v-for="param in typeParam.params">
+        {{ param.value }}
+    </option>
+</datalist> *@

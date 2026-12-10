@@ -1,0 +1,473 @@
+/* Materials modal: full-screen overlay dialog with grid zones (UI prototype skeleton). */
+
+body.crm-matmodal-open {
+    overflow: hidden;
+}
+
+.crm-matmodal {
+    position: fixed;
+    inset: 0;
+    z-index: 1090;
+}
+
+.crm-matmodal__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+}
+
+.crm-matmodal__dialog {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: calc(100% - 56px);
+    max-width: 1800px;
+    height: calc(100% - 56px);
+    margin: 28px auto;
+    background: #fff;
+    border-radius: 6px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+    outline: none;
+}
+
+.crm-matmodal__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.crm-matmodal__title {
+    margin: 0;
+    font-size: 1.05rem;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.crm-matmodal__title-icon {
+    margin-right: 8px;
+    color: #3f6ad8;
+}
+
+.crm-matmodal__status {
+    margin-left: 8px;
+    font-size: .85rem;
+    font-weight: normal;
+    color: #6c757d;
+}
+
+.crm-matmodal__close {
+    flex: 0 0 auto;
+    margin-left: auto;
+    border: none;
+    background: transparent;
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+    color: #6c757d;
+}
+
+.crm-matmodal__body {
+    flex: 1;
+    overflow: auto;
+    padding: 16px;
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    grid-template-areas: "c b" "d d";
+    gap: 12px;
+    align-content: start;
+}
+
+.crm-matmodal__zone--b {
+    grid-area: b;
+    --crm-zone-accent: #8557e6;
+}
+
+.crm-matmodal__zone--c {
+    grid-area: c;
+    --crm-zone-accent: #2d8f4f;
+}
+
+.crm-matmodal__zone--d {
+    grid-area: d;
+    --crm-zone-accent: #d97706;
+}
+
+.crm-matmodal__zone {
+    border: 1px solid #e4e7ea;
+    border-radius: 4px;
+    padding: 0;
+    overflow: hidden;
+    background: #fbfcfd;
+}
+
+.crm-matmodal__zone-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    background: #f1f3f5;
+    border-bottom: 1px solid #e4e7ea;
+}
+
+.crm-matmodal__zone-icon {
+    width: 26px;
+    height: 26px;
+    flex: 0 0 26px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    background: #fff;
+    border: 1px solid #e4e7ea;
+    color: var(--crm-zone-accent, #5b6d7e);
+    font-size: .8rem;
+}
+
+.crm-matmodal__zone-title {
+    margin: 0;
+    font-size: .85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .02em;
+    color: #495057;
+}
+
+.crm-matmodal__zone-content {
+    padding: 10px 12px;
+    font-size: .85rem;
+    color: #868e96;
+}
+
+.crm-matmodal__footer {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    padding: 12px 16px;
+    border-top: 1px solid #dee2e6;
+}
+
+@media (max-width: 900px) {
+    .crm-matmodal__body {
+        grid-template-columns: 1fr;
+        grid-template-areas: "c" "b" "d";
+    }
+}
+
+/* Контролы ОВ (перенесены в блок «Состав ОВ») */
+.crm-matmodal__ov-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: flex-end;
+    margin-bottom: 10px;
+}
+
+.crm-matmodal__ov-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.crm-matmodal__ov-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: .8rem;
+    font-weight: 600;
+    background: #eef1f4;
+    color: #6c757d;
+    white-space: nowrap;
+}
+
+.crm-matmodal__ov-badge--idle {
+    background: #eef1f4;
+    color: #6c757d;
+}
+
+.crm-matmodal__ov-badge--lookup {
+    background: #e7effb;
+    color: #3f6ad8;
+}
+
+.crm-matmodal__ov-badge--ready {
+    background: #e8f5ee;
+    color: #2d8f4f;
+}
+
+.crm-matmodal__ov-badge--not-found {
+    background: #fdf3e5;
+    color: #d97706;
+}
+
+.crm-matmodal__ov-badge--error {
+    background: #fbeaea;
+    color: #c0392b;
+}
+
+.crm-matmodal__ov-warn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    margin-bottom: 10px;
+    border-radius: 4px;
+    background: #fff3cd;
+    border: 1px solid #ffe69c;
+    color: #856404;
+    font-size: .85rem;
+}
+
+.crm-matmodal__ov-composition {
+    font-size: .85rem;
+    color: #6c757d;
+}
+
+.crm-matmodal__ov-composition--loading {
+    color: #3f6ad8;
+}
+
+.crm-matmodal__ov-composition--loaded {
+    color: #2d8f4f;
+}
+
+.crm-matmodal__ov-composition--error {
+    color: #c0392b;
+}
+
+/* Зона B / общий счётчик зон */
+.crm-matmodal__zone-counter {
+    margin-left: auto;
+    white-space: nowrap;
+    font-size: .75rem;
+    color: #6c757d;
+}
+
+.crm-matmodal__b-empty,
+.crm-matmodal__c-empty {
+    padding: 18px 12px;
+    text-align: center;
+    font-size: .85rem;
+    color: #868e96;
+    background: #fbfcfd;
+    border: 1px dashed #e4e7ea;
+    border-radius: 4px;
+}
+
+.crm-matmodal__b-scroll,
+.crm-matmodal__c-scroll {
+    max-height: 340px;
+    overflow: auto;
+    border: 1px solid #e4e7ea;
+    border-radius: 4px;
+}
+
+.crm-matmodal__b-table,
+.crm-matmodal__c-table {
+    width: 100%;
+    font-size: .8rem;
+    border-collapse: collapse;
+}
+
+.crm-matmodal__b-table thead th,
+.crm-matmodal__c-table thead th {
+    position: sticky;
+    background: #f1f3f5;
+    color: #495057;
+    text-transform: uppercase;
+    letter-spacing: .02em;
+    font-size: .72rem;
+    padding: 6px 8px;
+    border-bottom: 1px solid #e4e7ea;
+    z-index: 1;
+    white-space: nowrap;
+}
+
+.crm-matmodal__b-table thead tr:first-child th,
+.crm-matmodal__c-table thead tr:first-child th {
+    top: 0;
+    height: 28px;
+    box-sizing: border-box;
+}
+
+.crm-matmodal__b-table thead tr:nth-child(2) th {
+    top: 28px;
+    padding: 3px 6px;
+    background: #f1f3f5;
+    border-bottom: 1px solid #e4e7ea;
+    font-size: .78rem;
+    text-transform: none;
+    letter-spacing: normal;
+    color: #495057;
+}
+
+.crm-matmodal__b-table thead tr:nth-child(2) input.form-control-sm {
+    height: 26px;
+    padding: 1px 6px;
+    font-size: .78rem;
+}
+
+.crm-matmodal__b-table td,
+.crm-matmodal__c-table td {
+    padding: 5px 8px;
+    border-bottom: 1px solid #eef1f4;
+    vertical-align: middle;
+}
+
+.crm-matmodal__b-table tbody tr:hover,
+.crm-matmodal__c-table tbody tr:hover {
+    background: #f7f9fb;
+}
+
+.crm-matmodal__b-cell--des,
+.crm-matmodal__c-cell--des {
+    max-width: 130px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.crm-matmodal__b-cell--name,
+.crm-matmodal__c-cell--name {
+    max-width: 260px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.crm-matmodal__b-cell--num,
+.crm-matmodal__c-cell--num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.crm-matmodal__b-actions,
+.crm-matmodal__c-actions {
+    width: 1%;
+    white-space: nowrap;
+    text-align: left;
+}
+
+.crm-matmodal__b-table thead tr:first-child th:first-child,
+.crm-matmodal__c-table thead tr:first-child th:first-child {
+    width: 1%;
+    white-space: nowrap;
+}
+
+.crm-matmodal__c-cell-option {
+    min-width: 130px;
+}
+
+.crm-matmodal__c-row--main {
+    background: #f0f4fb;
+}
+
+.crm-matmodal__c-row--main:hover {
+    background: #e9f0fa;
+}
+
+.crm-matmodal__c-row--main .crm-matmodal__c-cell-input {
+    font-weight: 600;
+}
+
+.crm-matmodal__b-actions .btn-group,
+.crm-matmodal__c-actions .btn-group {
+    vertical-align: middle;
+}
+
+.crm-matmodal__b-row--in-list {
+    background: #eef7f1;
+}
+
+.crm-matmodal__b-row--in-list:hover {
+    background: #e3f1e9;
+}
+
+.crm-matmodal__b-inlist {
+    font-size: .72rem;
+    font-weight: 600;
+    color: #2d8f4f;
+    margin-left: 6px;
+}
+
+/* Зона C */
+.crm-matmodal__c-toolbar {
+    display: flex;
+    gap: 8px;
+    align-items: stretch;
+    margin-bottom: 8px;
+}
+
+.crm-matmodal__c-input {
+    flex: 1;
+    min-width: 0;
+    resize: vertical;
+}
+
+.crm-matmodal__c-toolbar .btn {
+    flex: 0 0 auto;
+    align-self: center;
+    white-space: nowrap;
+}
+
+.crm-matmodal__c-cell-input {
+    min-width: 140px;
+}
+
+.crm-matmodal__c-cell-qty {
+    width: 72px;
+    text-align: right;
+}
+
+.crm-matmodal__c-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin: 0;
+    font-size: .78rem;
+    color: #495057;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.crm-matmodal__c-check input {
+    margin: 0;
+}
+
+/* Зона D */
+.crm-matmodal__d-summary { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 8px 10px; margin-bottom: 10px; background: #f1f3f5; border-radius: 4px; font-size: .82rem; color: #495057; }
+
+.crm-matmodal__d-summary b { font-weight: 600; color: #212529; }
+
+.crm-matmodal__d-warn { color: #d97706; font-weight: 600; }
+
+.crm-matmodal__d-saved { color: #2d8f4f; font-weight: 600; }
+
+.crm-matmodal__d-actions { display: flex; gap: 8px; margin-bottom: 10px; }
+
+.crm-matmodal__d-log { border: 1px solid #e4e7ea; border-radius: 4px; overflow: hidden; }
+
+.crm-matmodal__d-log-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; background: #f1f3f5; border-bottom: 1px solid #e4e7ea; font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .02em; color: #495057; }
+
+.crm-matmodal__d-log-body { max-height: 200px; overflow: auto; }
+
+.crm-matmodal__d-log-empty { padding: 14px 10px; text-align: center; font-size: .82rem; color: #868e96; }
+
+.crm-matmodal__d-log-row { display: flex; gap: 10px; padding: 4px 10px; font-size: .78rem; border-bottom: 1px solid #eef1f4; border-left: 3px solid transparent; }
+
+.crm-matmodal__d-log-ts { flex: 0 0 auto; width: 64px; color: #868e96; font-variant-numeric: tabular-nums; }
+
+.crm-matmodal__d-log-text { color: #495057; min-width: 0; }
+
+.crm-matmodal__d-log-row--ok { border-left-color: #2d8f4f; }
+
+.crm-matmodal__d-log-row--warn { border-left-color: #d97706; }
+
+.crm-matmodal__d-log-row--error { border-left-color: #c0392b; }

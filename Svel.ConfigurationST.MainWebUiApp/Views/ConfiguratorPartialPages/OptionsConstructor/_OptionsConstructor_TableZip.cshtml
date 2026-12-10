@@ -1,0 +1,66 @@
+﻿<div class="mb-1 card">
+    <div class="card-body card-params-block">
+        <div class="row ml-1 mr-1 mt-3">
+            <div class="col">
+                <ul class="tabs-animated-shadow nav-justified tabs-animated nav">
+                    <li class="nav-item  mb-0">
+                        <a role="tab" class="nav-link active" id="tab-c-0" data-toggle="tab" href="#tab-animated-0">
+                            <span>Зарегистрированные ЗИП</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="tab-content">
+            <div class="tab-pane active" role="tabpanel">
+                <div class="container-fluid p-0">
+                    <table class="mb-0 table table-sm table-hover crm-table">
+                        <thead>
+                            <tr>
+                                <th>Тип</th>
+                                <th>Название</th>
+                                <th>Номер ЗИП</th>
+                                <th>Действия</th>
+                            </tr>
+                            <tr>
+                                <th style="padding:0.2rem"><input style="padding:0.1rem; height:25px" v-model="zipFilters.type" type="text" class="form-control form-control-sm"></th>
+                                <th style="padding:0.2rem"><input style="padding:0.1rem; height:25px" v-model="zipFilters.name" type="text" class="form-control form-control-sm"></th>
+                                <th style="padding:0.2rem"></th>
+                                <th style="padding:0.2rem"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template v-for="optionZip in zipFiltered">
+                                <tr>
+                                    <td style="padding:0.1rem 0.3rem;white-space: nowrap">{{ optionZip.optionName.optionType.name }}</td>
+                                    <td style="padding:0.1rem 0.3rem;white-space: nowrap">{{ optionZip.optionName.name }}</td>
+                                    <td style="padding:0.1rem 0.3rem;white-space: nowrap">{{ optionZip.designation }}
+                                        <div v-for="zipColection in optionZip.zipColections">
+                                            {{zipColection.addOrExclude ? "+" : "-"}} {{zipColection.zipMaterial.designation}} кол.{{zipColection.quantity}}
+                                        </div>
+                                    </td>
+                                    <td style="padding:0.1rem 0.3rem">
+                                        <div role="group" class="btn-group-sm btn-group btn-group-toggle" data-toggle="buttons">
+                                            <button v-on:click="deletOptionZip(optionZip.id)" type="button"
+                                                    class="btn-shadow btn btn-danger btn-sm"
+                                                    data-toggle="tooltip" data-placement="top"
+                                                    title="Удалить ЗИП">
+                                                <i class="pe-7s-trash m-2"></i>
+                                            </button>
+                                            <button v-on:click="calcPostFullZip(optionZip)" type="button"
+                                                    class="btn-shadow btn btn-success btn-sm"
+                                                    data-toggle="tooltip" data-placement="top"
+                                                    title="Создать заявку на цену">
+                                                <i class="pe-7s-piggy m-2"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

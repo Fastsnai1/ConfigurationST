@@ -1,0 +1,258 @@
+﻿<div class="mb-1 card">
+    <div class="card-body card-params-block">
+        <div class="row ml-1 mr-1 mt-3">
+            <div class="col">
+                <ul class="tabs-animated-shadow nav-justified tabs-animated nav">
+                    <li class="nav-item  mb-0">
+                        <a role="tab" class="nav-link active" id="tab-c-0" data-toggle="tab" href="#tab-animated-0">
+                            <span>Создание опций</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="tab-content">
+            <div class="tab-pane active" role="tabpanel">
+                <div class="container-fluid p-0">
+                    <table class="mb-0 table table-sm table-hover table-bordered-param-block">
+                        <thead>
+                            <tr>
+                                <th class="text-center">Что создаём</th>
+                                <th class="text-center">Выбраный тип</th>
+                                <th class="text-center">Название</th>
+                                <th class="text-center">Номер ЗИП</th>
+                                <th class="text-center">действие</th>
+                            </tr>
+                        </thead>
+                        <tbody v-if="visobelToAdmin()">
+                            <tr>
+                                <td class="info-cell" style="white-space: nowrap">
+                                    Создать тип опции
+                                </td>
+                                <td class="info-cell">
+                                    <input type="text" placeholder="Введите название типа параметра"
+                                           class="form-control form-control-sm h-auto"
+                                           v-model="createOptions.create.optionType">
+                                </td>
+                                <td class="info-cell" colspan="2">
+                                </td>
+                                <td class="info-cell" style="white-space: nowrap">
+                                    <button v-on:click="addOptionType()" type="button"
+                                            class="btn-shadow mr-1 btn btn-warning btn-sm"
+                                            data-toggle="tooltip tab" data-placement="top"
+                                            title="Добавить новую запись">
+                                        <i class="pe-7s-plus"> </i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="info-cell" style="white-space: nowrap">
+                                    Создать название опции
+                                </td>
+                                <td class="info-cell">
+                                    <select class="form-control-sm form-control p-0"
+                                            v-model="createOptions.select.optionType" placeholder="выберите тип">
+                                        <option value="" selected></option>
+                                        <option v-for="param in compCtx.OptionConstBlocks.optionType"
+                                                :value="`${param.id}`">
+                                            {{ param.name }}
+                                        </option>
+                                    </select>
+                                </td>
+                                <td class="info-cell">
+                                    <input type="text" placeholder="Введите название опции"
+                                           class="form-control form-control-sm h-auto"
+                                           v-model="createOptions.create.optionName">
+                                </td>
+
+                                <td class="info-cell">
+                                </td>
+                                <td class="info-cell" style="white-space: nowrap">
+                                    <button v-on:click="addOptionName()" type="button" class="btn-shadow mr-1 btn btn-warning btn-sm"
+                                            data-toggle="tooltip tab" data-placement="top" title="Добавить новую запись">
+                                        <i class="pe-7s-plus"> </i>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                        <tbody>
+                            <tr>
+                                <td class="info-cell" style="white-space: nowrap">
+                                    <div class="row">
+                                        <div class="col">Создать ЗИП</div>
+                                        <div class="col">
+                                            <label class="form-check-label">
+                                                <input type="checkbox"
+                                                       v-model="createOptions.create.isVirtualZip"
+                                                       class="form-check-input"> виртуальный ЗИП
+                                            </label>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="info-cell">
+                                    <select class="form-control-sm form-control p-0"
+                                            v-model="createOptions.select.optionType" placeholder="выберите тип">
+                                        <option value="" selected></option>
+                                        <option v-for="param in compCtx.OptionConstBlocks.optionType"
+                                                :value="`${param.id}`">
+                                            {{ param.name }}
+                                        </option>
+                                    </select>
+                                </td>
+                                <td class="info-cell">
+                                    <select class="form-control-sm form-control p-0"
+                                            v-model="createOptions.select.optionName" placeholder="выберите название">
+                                        <option value="" selected></option>
+                                        <option v-for="param in getListMabeOptionName()"
+                                                :value="`${param.id}`">
+                                            {{ param.name }}
+                                        </option>
+                                    </select>
+                                </td>
+                                <td class="info-cell">
+                                    <div class="row">
+                                        <div class="col">
+                                            <input type="text" placeholder="Введите номер ЗИП"
+                                                   class="form-control form-control-sm h-auto"
+                                                   v-model="createOptions.create.optionZip">
+                                        </div>
+                                        <div class="col">
+                                            <input type="text" placeholder="Лайбл прайса"
+                                                   class="form-control form-control-sm h-auto"
+                                                   v-model="lablePrice">
+                                        </div>
+                                    </div>
+                                    
+                                </td>
+                                <td class="info-cell" style="white-space: nowrap">
+                                    <button v-on:click="addOptionZip()" type="button" class="btn-shadow mr-1 btn btn-warning btn-sm"
+                                            data-toggle="tooltip tab" data-placement="top" title="Добавить новую запись">
+                                        <i class="pe-7s-plus"> </i>
+                                    </button>
+                                    @* <button v-on:click="testCreateFullVirtualZIP()" type="button" class="btn-shadow mr-1 btn btn-success btn-sm"
+                                            data-toggle="tooltip tab" data-placement="top" title="Добавить новую запись">
+                                        <i class="pe-7s-plus"> </i>
+                                    </button> *@
+                                </td>
+                            </tr>
+                            <tr v-for="type in compCtx.OptionConstBlocks.optionType">
+                                <td class="info-cell" colspan="5">
+                                    {{ getShortListOptionType(type) }}
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table class="mb-0 table table-sm table-hover table-bordered-param-block">
+                        <thead>
+                            <tr>
+                                <th class="text-center">Название действия</th>
+                                <th class="text-center">Номер ЗИП</th>
+                                <th class="text-center">Материал</th>
+                                <th class="text-center"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="info-cell" style="white-space: nowrap">
+                                    Создать материал
+                                </td>
+                                <td class="info-cell" colspan="1">
+                                </td>
+                                <td class="info-cell">
+                                    <input type="text" placeholder="Введите название материала"
+                                           class="form-control form-control-sm h-auto"
+                                           v-model="createOptions.create.materialDesign">
+                                </td>
+                                <td class="info-cell" style="white-space: nowrap">
+                                    <button v-on:click="addMaterial()" type="button"
+                                            class="btn-shadow mr-1 btn btn-warning btn-sm"
+                                            data-toggle="tooltip tab" data-placement="top"
+                                            title="Добавить новую запись">
+                                        <i class="pe-7s-plus"> </i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="info-cell" style="white-space: nowrap">
+                                    <div class="row">
+                                        <div class="col">
+                                            Добвить матерьял в ЗИП
+                                        </div>
+                                        <div class="col">
+                                            <input type="number" placeholder="количество"
+                                                   class="form-control form-control-sm h-auto"
+                                                   v-model="createOptions.create.materialQuantity">
+                                        </div>
+                                        <div class="col">
+                                            <label class="form-check-label">
+                                                <input type="checkbox"
+                                                       v-model="createOptions.create.materialAddOrExclude"
+                                                       class="form-check-input"> добавить
+                                            </label>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="info-cell">
+                                   
+                                    <select class="form-control-sm form-control p-0"
+                                            v-model="createOptions.select.optionZip" placeholder="выберите ЗИП">
+                                        <option value="" selected></option>
+                                        <option v-for="param in getListMabeOptionZipToName(getVirtualZips())"
+                                                :value="`${param.id}`">
+                                            {{ param.designation }}
+                                        </option>
+                                    </select>
+                                </td>
+                                <td class="info-cell">
+                                    <input list="aplly-material"
+                                           v-model="materialDesignation"
+                                           placeholder="выбирите материал"
+                                           class="form-control form-control-sm h-auto">
+       
+                                    <datalist id="aplly-material">
+                                        <!-- Передаем designation в value, чтобы работал нативный поиск браузера -->
+                                        <option v-for="param in compCtx.OptionConstBlocks.zipMaterial"
+                                                :value="param.designation">
+                                        </option>
+                                    </datalist>
+                                </td>
+                              
+                                <td class="info-cell" style="white-space: nowrap">
+                                    <button v-on:click="addMaterialToColection()" type="button" class="btn-shadow mr-1 btn btn-warning btn-sm"
+                                            data-toggle="tooltip tab" data-placement="top" title="Добавить новую запись">
+                                        <i class="pe-7s-plus"> </i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="info-cell" style="white-space: nowrap">
+                                    Добавить список матерьялов в зип
+                                </td>
+                                
+                                <td class="info-cell" colspan="2">
+                                    <input type="text" placeholder="Список матерьялов"
+                                           class="form-control form-control-sm h-auto"
+                                           v-model="createOptions.create.materialDesignList">
+                                </td>
+
+                                <td class="info-cell" style="white-space: nowrap">
+                                    <button v-on:click="addListMaterialToColection()" type="button" class="btn-shadow mr-1 btn btn-warning btn-sm"
+                                            data-toggle="tooltip tab" data-placement="top" title="Добавить новую запись">
+                                        <i class="pe-7s-plus"> </i>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@* <input :list="`apliT-option-${typeParam.id}-0`"
+       class="form-control form-control-sm h-auto">
+<datalist :id="`apliT-option-${typeParam.id}-0`">
+    <option v-for="param in typeParam.params">
+        {{ param.value }}
+    </option>
+</datalist> *@

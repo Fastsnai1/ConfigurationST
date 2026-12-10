@@ -1,0 +1,58 @@
+﻿<tr v-if="ov.isInfoVisible ?? false">
+    <td colspan="15">
+        <div class="card">
+            <div class="card-body">
+                <ul class="tabs-animated-shadow tabs-animated nav">
+                    <li class="nav-item">
+                        <a role="tab" class="nav-link show active" id="tab-c-0" data-toggle="tab"
+                           :href="`#tab-animated-${index}-0`" aria-selected="true">
+                            <span>Список конфигураций</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a role="tab" class="nav-link show" id="tab-c-1" data-toggle="tab" :href="`#tab-animated-${index}-1`" aria-selected="false">
+                            <span>История</span>
+                        </a>
+                    </li>
+                    
+                </ul>
+                <div class="tab-content">
+                    <div class="tab-pane show active" :id="`tab-animated-${index}-0`" role="tabpanel">
+                        <table class="mb-0 table table-sm table-hover crm-table">
+                            <thead>
+                                <tr>
+                                    <th>Тип опции</th>
+                                    <th>Название</th>
+                                    <th>№ ЗИП</th>
+                                    <th>вкл./искл.</th>
+                                    <th>Действия</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr v-for="option in ov.options">
+                                    <td style="padding:0.1rem 0.3rem">{{ option.nameType }}</td>
+                                    <td style="padding:0.1rem 0.3rem">{{ option.name }}</td>
+                                    <td style="padding:0.1rem 0.3rem">{{ option.numberZip }}</td>
+                                    <td class="text-center" style="padding:0.1rem 0.3rem">{{ option.addOrExclude ? "+" : "-" }}</td>
+                                    <td style="padding:0.1rem 0.3rem">
+                                        <div role="group" class="btn-group-sm btn-group btn-group-toggle" data-toggle="buttons">
+                                            <button v-on:click="deleteConfiguration(option, ov)" type="button"
+                                                    class="btn-shadow btn btn-danger btn-sm"
+                                                    data-toggle="tooltip" data-placement="top"
+                                                    title="Удалить конфигурацию">
+                                                <i class="pe-7s-trash m-2"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="tab-pane show" :id="`tab-animated-${index}-1`" role="tabpanel">
+                        <h3>Раздел на этапе разработки... <i class="pe-7s-hourglass"> </i></h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </td>
+</tr>

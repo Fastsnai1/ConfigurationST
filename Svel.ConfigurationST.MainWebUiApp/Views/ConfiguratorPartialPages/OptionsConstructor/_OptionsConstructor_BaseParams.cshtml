@@ -1,0 +1,52 @@
+﻿<table class="mb-0 table table-sm table-hover table-bordered-param-block">
+    <tbody>
+        <tr class="d-flex">
+            <td class="col-9 info-cell">
+                Номер ОВ для поиска
+            </td>
+
+            <td class="col-3 info-cell">
+                <input type="text" class="form-control form-control-sm h-auto"
+                       v-on:change="getFiltredList()"
+                       v-model="compCtx.ApplicationTableFilters.numberOvInput">
+            </td>
+        </tr>
+        <template v-for="typeParam in createConstBP()">
+            <tr class="d-flex" v-if="isLineTypeParamVisible(typeParam)">
+                <td class="col-6 info-cell">
+                    {{ typeParam.name }} {{ typeParam.measurementUnit }}
+                </td>
+                <td class="col-3 info-cell">
+                    <input v-if="inputParamsShow(typeParam)" class="form-control form-control-sm h-auto"
+                           v-on:change="getFiltredList()"
+                           v-model="compCtx.InputParams[typeParam.name]" />
+                </td>
+                <td class="col-3 info-cell">
+                    <input v-if="typeParam.isInputParam" class="form-control form-control-sm h-auto"
+                           v-on:change="getFiltredList()"
+                           v-model="compCtx.InputParams[typeParam.name]" />
+                    <select v-if="!typeParam.isInputParam"
+                            class="form-control-sm form-control p-0"
+                            v-on:change="updateAvailableOptions(typeParam)"
+                            v-model="compCtx.SelectedParams[typeParam.name]">
+                        <option value="" selected></option>
+                        <option v-for="param in getAvailableOptionsToTypeParams(typeParam.id)" :value="`${param.id}`">
+                            {{ getSelectParam(param.id) }}
+                        </option>
+                    </select>
+                </td>
+
+            </tr>
+
+        </template>
+        
+    </tbody>
+</table>
+
+@* <input :list="`apliT-option-${typeParam.id}-0`"
+       class="form-control form-control-sm h-auto">
+<datalist :id="`apliT-option-${typeParam.id}-0`">
+    <option v-for="param in typeParam.params">
+        {{ param.value }}
+    </option>
+</datalist> *@

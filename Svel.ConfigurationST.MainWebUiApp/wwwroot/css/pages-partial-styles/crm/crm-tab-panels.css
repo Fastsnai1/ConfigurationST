@@ -1,0 +1,21 @@
+/* Tech specification and deviation-list tabs. */
+
+.crm-tab-panel .container-fluid.p-0 {
+    padding: 0;
+}
+
+.crm-tab-panel .table-bordered-param-block > tbody > tr > td {
+    border-bottom: 1px solid var(--crm-line);
+}
+
+.crm-tab-panel .table-bordered-param-block > tbody > tr.crm-param-row--block-start > td {
+    border-top: 2px solid var(--crm-line-strong);
+}
+
+.crm-tab-panel .table-bordered-param-block > tbody > tr.crm-param-row--section-title > td {
+    border-top: 1px solid var(--crm-line);
+}
+
+.crm-tab-panel .table-bordered-param-block > tbody > tr.crm-param-row--group-end > td {
+    border-bottom: 1px solid var(--crm-line);
+}

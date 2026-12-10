@@ -1,0 +1,377 @@
+﻿/*.form-control:valid {
+    background-color: #82E0AA !important;
+}*/
+.truncated-ceil td {
+    max-width: 100px; /*  Дублируем ширину для td, чтобы ячейка не расширялась*/
+    overflow: hidden;
+}
+
+.truncated {
+    white-space: nowrap; /* Запрещает перенос текста */
+    overflow: hidden; /* Скрывает текст, выходящий за границы */
+    text-overflow: ellipsis; /* Добавляет многоточие */
+    max-width: 100px; /* Установите максимальную ширину ячейки */
+    display: inline-block; /* Важно для работы text-overflow */
+}
+
+    .truncated:hover {
+        overflow: visible; /* Показывает весь текст при наведении */
+        text-overflow: clip; /* Убирает многоточие при наведении (необязательно) */
+        white-space: normal; /* Разрешает перенос текста при наведении */
+        display: block; /*  Обеспечивает корректное отображение при переносе строк*/
+    }
+
+.bg-good {
+    background-color: #abf5b1 !important;
+}
+
+.bg-secses {
+    background-color: #faef91;
+}
+
+.bg-bad {
+    background-color: #fad4e8;
+}
+
+.bold-text {
+    font-weight: bold; /* Делает текст жирным */
+}
+
+.teble-conf-view th {
+    text-align: center;
+    font-size: 0.8rem;
+}
+
+.teble-conf-result td, .teble-conf-result th {
+    padding: 0.1rem 0.3rem;
+    white-space: nowrap;
+}
+
+    .teble-conf-result td.bold-right {
+        border-right: 1px solid #85C1E9; /* Или любой другой цвет и толщина */
+    }
+/* спец класс table-cells-grid для формирования внутренних границ ячеек таблицы*/
+table.table-cells-grid > tbody > tr > td {
+    border-left: 1px solid #85C1E9;
+    padding: 0.1rem
+}
+    /* корректировка чтобы первому не ставилась граница */
+    table.table-cells-grid > tbody > tr > td:first-child {
+        border-left: none;
+    }
+
+.card-body.card-params-block {
+    padding: 0px 0 0px 0;
+}
+
+    .card-body.card-params-block > div.tab-content .container-fluid {
+        padding: 1px;
+    }
+
+table.table-bordered-param-block {
+    border-bottom: 1px solid #85C1E9;
+    /*margin-top: 20px;*/
+}
+
+    /* жирная верхняя синяя граница(2px) у первой строки строк хедера таблицы */
+    table.table-bordered-param-block > thead > tr:first-child > th {
+        border-top: 2px solid #85C1E9;
+        padding: 0.1rem
+    }
+
+    table.table-bordered-param-block > tbody > tr:last-child > td {
+        border-bottom: 1px solid #85C1E9;
+    }
+
+    table.table-bordered-param-block > thead > tr > th {
+        border-bottom: 2px solid #85C1E9;
+        padding: 0.1rem
+    }
+
+    table.table-bordered-param-block > tbody > tr > td {
+        border-bottom: 1px solid #85C1E9;
+    }
+        /* жирная синяя граница у первой строки таблицы */
+        /*table.table-bordered-param-block > tbody > tr:first-child > td:first-child {
+            border-bottom: 1px solid #85C1E9;
+        }*/
+
+        /* жирная синяя граница у первой строки таблицы */
+        /*table.table-bordered-param-block > tbody > tr:last-child > td:first-child {
+            border-bottom: 1px solid #85C1E9;
+        }*/
+
+        /* table.table-bordered-param-block > tbody > tr > td.info-cell:hover {
+            background-color: red;
+        }*/
+
+        table.table-bordered-param-block > tbody > tr > td.info-cell {
+            background-color: #eff9ff;
+        }
+
+        table.table-bordered-param-block > tbody > tr > td.value-cell {
+            padding: 2px
+        }
+
+        table.table-bordered-param-block > tbody > tr > td > input {
+            padding: 2px
+        }
+
+    table.table-bordered-param-block > tbody > tr:hover > td {
+        background-color: #D2B4DE;
+        color: black;
+    }
+
+input[type="number"][disabled] {
+    background-color: #9e9e9e;
+    color: black;
+    font-weight: bold;
+}
+
+.alert-problem {
+    background-color: #FFA07A !important;
+}
+
+.alert-good {
+    background-color: #90EE90 !important;
+}
+
+.selected {
+    background-color: #abf5b1 !important;
+}
+
+.close-elemet {
+    background-color: #DCDCDC;
+}
+
+.tbl-std-calc-grid {
+    /*  border: 1px solid black;*/
+    border-collapse: collapse;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    margin: 0;
+    border-spacing: 0;
+}
+
+.inner-block-tbl {
+    border: 2px solid #626567;
+    border-collapse: collapse;
+}
+
+    .inner-block-tbl > tbody td {
+        padding: 0px 0px 0px 0px;
+        border-collapse: collapse;
+        border-bottom: 1px solid #626567;
+    }
+
+        .inner-block-tbl > tbody td.measurement-unit-cell {
+            padding: 0px 5px 0px 5px;
+        }
+
+    .inner-block-tbl > thead td {
+        border: 2px solid #626567;
+        border-collapse: collapse;
+    }
+
+    .inner-block-tbl > tbody td > input {
+        padding: 0px 2px 0px 2px;
+        /* padding: 1px 5px 1px 2px;
+        margin: 1px 5px 1px 1px;*/
+    }
+
+    .inner-block-tbl > tbody td > select {
+        /* padding: 0;
+        text-indent: 2px 2px 2px 2px;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+        padding: 5px;*/
+        /* padding: 1px 5px 1px 2px;
+        margin: 1px 5px 1px 1px;*/
+    }
+
+    .inner-block-tbl > tbody > tr > td.info-cell {
+        background-color: #eff9ff;
+        padding: 0px 2px 0px 2px;
+    }
+
+    .inner-block-tbl > tbody > tr > td.mu-cell {
+        background-color: #eff9ff;
+    }
+
+    .inner-block-tbl > tbody > tr > td.last-cell {
+        border: 0px solid #626567;
+    }
+
+    .inner-block-tbl tbody tr:hover td, .table-hover tbody tr:hover th {
+        background-color: #D2B4DE;
+        color: black;
+    }
+
+/*input[type=number]:focus {
+    style="border: 2px solid #85C1E9;"
+    box-shadow: 1px 1px 2px 0 red;*/
+/*border: 3px solid red;*/
+/*}*/
+
+/*table.table-bordered > thead > tr > th {
+    border: 1px solid blue;
+}
+*/
+.packets-table {
+}
+
+    .packets-table > thead > tr > th {
+        /*border: 1px solid blue;*/
+        background-color: khaki;
+        border: 1px solid #85C1E9;
+    }
+
+    .packets-table > tbody > tr > td {
+        /*background-color: #eff9ff;*/
+        border: 1px solid #85C1E9;
+        padding: 2px;
+        /*border: 1px solid blue;*/
+    }
+
+    .packets-table th, .packets-table td {
+        padding: 0.1rem;
+        /*border-bottom: 1px solid #626567;*/
+    }
+
+    .packets-table tbody tr:hover td, .table-hover tbody tr:hover th {
+        background-color: #D2B4DE;
+        color: black;
+    }
+
+/* arhitect ui styles overriding */
+.app-page-title {
+    padding: 15px;
+    margin: -30px -30px 20px;
+    position: relative;
+}
+
+/* TEST IMG CONTAINER */
+/*.menu-container {
+    width: 100%;
+}
+
+.menu-content {
+    margin-top: 1.5rem;
+    width: 50%;
+}
+
+.menu-text {
+    padding: 90px;
+    width: 50%;
+}
+
+p.menu-name {
+    font-size: 1.3rem;
+    text-align: left;
+    text-transform: uppercase;
+    color: #191919;
+    font-weight: bold;
+}
+
+p.menu-price {
+    margin-left: 9rem;
+    font-weight: normal;
+    color: #191919;
+    font-size: 1.3rem;
+}*/
+
+.crm-widget-spinner {
+    display: inline-block;
+    margin-left: 10px;
+    color: #0d6efd;
+    font-size: 0.9em;
+    vertical-align: middle;
+}
+
+.crm-widget--locked {
+    position: relative;
+    pointer-events: none;
+    user-select: none;
+}
+
+    .crm-widget--locked::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: rgba(255, 255, 255, 0.4);
+        z-index: 10;
+        border-radius: inherit;
+        cursor: not-allowed;
+    }
+
+    .crm-widget--locked .crm-widget-header {
+        position: relative;
+        z-index: 11;
+    }
+
+.sticky-header th {
+    position: sticky;
+    top: 0;
+    background-color: white; /* Обязательно, чтобы текст не просвечивал */
+    z-index: 10; /* Чтобы шапка была поверх tbody */
+    box-shadow: 0 2px 2px -1px rgba(0, 0, 0, 0.1); /* Опционально: эффект тени */
+}
+
+/* 
+    Добавил настройку контейнера сообщений в toastr
+    - 
+    - ограничение 
+
+*/
+#toast-container > div {
+    width: max-content !important; /* автосайз контейнера под длину сообщения */
+    min-width: 300px !important; /* минимальный размер окна для короткого сообщения */
+    max-width: 600px !important; /* ограничение для очень длинного текста */
+}
+
+.btn-matrix {
+    display: grid;
+    /* Минимальная ширина кнопки 120px, дальше они делят пространство поровну (1fr) */
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 0.5rem; /* Отступы между кнопками (аналог gap-2 в Bootstrap) */
+}
+
+.btn-matrix-200 {
+    display: grid;
+    /* Минимальная ширина кнопки 120px, дальше они делят пространство поровну (1fr) */
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0.5rem; /* Отступы между кнопками (аналог gap-2 в Bootstrap) */
+}
+
+#partial-page-container.page-loading {
+    position: relative;
+    min-height: 200px;
+}
+
+    #partial-page-container.page-loading::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 50px;
+        height: 50px;
+        border: 5px solid #f3f3f3;
+        border-top: 5px solid #3498db;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+    }
+
+@keyframes spin {
+    0% {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+
+    100% {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}

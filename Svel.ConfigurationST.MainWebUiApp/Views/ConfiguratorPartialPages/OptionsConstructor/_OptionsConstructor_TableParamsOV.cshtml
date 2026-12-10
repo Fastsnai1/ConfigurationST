@@ -1,0 +1,146 @@
+﻿<div class="mb-1 card">
+    <div class="card-body card-params-block">
+        <div class="row ml-1 mr-1 mt-3">
+            <div class="col">
+                <ul class="tabs-animated-shadow nav-justified tabs-animated nav">
+                    <li class="nav-item  mb-0">
+                        <a role="tab" class="nav-link active" id="tab-c-0" data-toggle="tab" href="#tab-animated-0">
+                            <span>Таблица ОВ</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="tab-content">
+            <div class="tab-pane active" role="tabpanel">
+                <div class="container-fluid p-0" style="max-height: 650px; overflow: auto;">
+                    <table class="mb-0 table table-sm table-bordered table-bordered-param-block">
+                        <thead style="position: sticky; top: 0">
+                            <tr style="background-color: white;">
+                                <th class="text-center" scope="col" style="font-size: 0.8rem">Выбрать</th>
+                                <th class="text-center" scope="col" style="font-size: 0.8rem">Есть конф.</th>
+                                <th class="text-center" scope="col" style="font-size: 0.8rem">Тип трансформатора</th>
+                                <th class="text-center" scope="col" style="font-size: 0.8rem">Номер ОВ</th>
+                                @* <th class="text-center" scope="col" style="font-size: 0.8rem">Номер трансформатора</th> *@
+                                <th class="text-center" scope="col" style="font-size: 0.8rem">Имя класса эффекта</th>
+                                @* <th class="text-center" scope="col" style="font-size: 0.8rem">Частота</th> *@
+                                <th class="text-center" scope="col" style="font-size: 0.8rem">Мощность</th>
+                                <th class="text-center" scope="col" style="font-size: 0.8rem">УКЗ</th>
+                                @* <th class="text-center" scope="col" style="font-size: 0.8rem">Полная мощность</th> *@
+                                <th class="text-center" scope="col" style="font-size: 0.8rem">Первичное напряжение</th>
+                                @* <th class="text-center" scope="col" style="font-size: 0.8rem">Вторичное напряжение</th> *@
+                                <th class="text-center" scope="col" style="font-size: 0.8rem">Группа трансформаторов</th>
+                                @* <th class="text-center" scope="col" style="font-size: 0.8rem">Количество фаз</th> *@
+                                <th class="text-center" scope="col" style="font-size: 0.8rem">Группа подключения</th>
+                                @* <th class="text-center" scope="col" style="font-size: 0.8rem">Материал обмотки ВН</th> *@
+                                @* <th class="text-center" scope="col" style="font-size: 0.8rem">Материал обмотки НН</th> *@
+                                <th class="text-center" scope="col" style="font-size: 0.8rem">Полное название материала обмотки</th>
+                                @* <th class="text-center" scope="col" style="font-size: 0.8rem">Количество параллельных обмоток ВН</th> *@
+                                @* <th class="text-center" scope="col" style="font-size: 0.8rem">Количество параллельных обмоток НН</th> *@
+                                <th class="text-center" scope="col" style="font-size: 0.8rem">Ввод ВН</th>
+                                <th class="text-center" scope="col" style="font-size: 0.8rem">Ввод НН</th>
+                                <th class="text-center" scope="col" style="font-size: 0.8rem">PXX</th>
+                                <th class="text-center" scope="col" style="font-size: 0.8rem">PKZ</th>
+                                <th class="text-center" scope="col" style="font-size: 0.8rem">IXX</th>
+                                <th class="text-center" scope="col" style="font-size: 0.8rem">IP</th>
+                                <th class="text-center" scope="col" style="font-size: 0.8rem">Тип рег.</th>
+                                <th class="text-center" scope="col" style="font-size: 0.8rem">Количество ступеней PBV вверх</th>
+                                <th class="text-center" scope="col" style="font-size: 0.8rem">Количество ступеней PBV вниз</th>
+                                <th class="text-center" scope="col" style="font-size: 0.8rem">Процент PBV</th>
+                                <th class="text-center" scope="col" style="font-size: 0.8rem">Полное название регулирования</th>
+                                <th class="text-center" scope="col" style="font-size: 0.8rem">Длина</th>
+                                <th class="text-center" scope="col" style="font-size: 0.8rem">Ширина</th>
+                                <th class="text-center" scope="col" style="font-size: 0.8rem">Высота</th>
+                                <th class="text-center" scope="col" style="font-size: 0.8rem">Габаритные размеры (Length x Width x Height)</th>
+                                <th class="text-center" scope="col" style="font-size: 0.8rem">Масса</th>
+                                <th class="text-center" scope="col" style="font-size: 0.8rem">Тип БКТ</th>
+                                <th class="text-center" scope="col" style="font-size: 0.8rem">ШТЗ</th>
+                                <th class="text-center" scope="col" style="font-size: 0.8rem">Предохранитель</th>
+                                <th class="text-center" scope="col" style="font-size: 0.8rem">OPN</th>
+                                <th class="text-center" scope="col" style="font-size: 0.8rem">Катки</th>
+                                <th class="text-center" scope="col" style="font-size: 0.8rem">Виброигасители</th>
+                                <th class="text-center" scope="col" style="font-size: 0.8rem">Тип вентиляции (код)</th>
+                                <th class="text-center" scope="col" style="font-size: 0.8rem">Имя вентиляции</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template v-for="element in compCtx.Dir_CT_View">
+                                <tr>
+                                    <td class="text-center" style="padding:0.1rem 0.3rem">
+                                        <input type="checkbox" name="item1" :id="`Element.NumberOV`"
+                                               v-on:change="addToSelectedConfigurations(element)"
+                                               v-model="element.ThereIsConfiguration">
+                                    </td>
+                                    @* <td class="text-center" 
+    style="padding:0.1rem 0.3rem; white-space: nowrap">
+    <button v-on:click="addToSelectedConfigurations(element)"
+            type="button" class="btn-shadow mr-1 btn btn-warning btn-sm"
+            data-toggle="tooltip tab" data-placement="top"
+            title="Редактировать набор конфигураций">
+        <i class="pe-7s-plus"> </i> 
+    </button>
+</td> *@
+                                    <td style="padding:0.1rem 0.3rem;" class="text-center">
+                                        {{ thereIsConfiguration(element.NumberOV) }}
+                                    </td>
+                                    <td style="padding:0.1rem 0.3rem">{{ element.TypeTransformer }}</td>
+                                    <td style="padding:0.1rem 0.3rem">{{ element.NumberOV }}</td>
+                                    @* <td style="padding:0.1rem 0.3rem">{{ element.NumberTS }}</td> *@
+                                    <td style="padding:0.1rem 0.3rem">{{ element.ClassEffect }}</td>
+                                    @* <td style="padding:0.1rem 0.3rem">{{ element.Frequency }}</td> *@
+                                    <td style="padding:0.1rem 0.3rem">{{ element.Power }}</td>
+                                    <td style="padding:0.1rem 0.3rem">{{ element.UK }}</td>
+                                    @* <td style="padding:0.1rem 0.3rem">{{ element.PowerFull }}</td> *@
+                                    <td style="padding:0.1rem 0.3rem">{{ element.VoltagePrimary }}</td>
+                                    @* <td style="padding:0.1rem 0.3rem">{{ element.VoltageSecondary }}</td> *@
+                                    <td style="padding:0.1rem 0.3rem">{{ element.GroupTrans }}</td>
+                                    @* <td style="padding:0.1rem 0.3rem">{{ element.PhasesQuantity }}</td> *@
+                                    <td style="padding:0.1rem 0.3rem">{{ element.ConnectionGroup }}</td>
+                                    @* <td style="padding:0.1rem 0.3rem">{{ element.WindingsMaterialHVW }}</td> *@
+                                    @* <td style="padding:0.1rem 0.3rem">{{ element.WindingsMaterialLVW }}</td> *@
+                                    <td style="padding:0.1rem 0.3rem">{{ element.WindingsMaterialFull }}</td>
+                                    @* <td style="padding:0.1rem 0.3rem">{{ element.ParallelCoilsQuantityHVW }}</td> *@
+                                    @* <td style="padding:0.1rem 0.3rem">{{ element.ParallelCoilsQuantityLVW }}</td> *@
+                                    <td style="padding:0.1rem 0.3rem">{{ element.ExecutionHVW }}</td>
+                                    <td style="padding:0.1rem 0.3rem">{{ element.ExecutionLVW }}</td>
+                                    <td style="padding:0.1rem 0.3rem">{{ element.PXX }}</td>
+                                    <td style="padding:0.1rem 0.3rem">{{ element.PKZ }}</td>
+                                    <td style="padding:0.1rem 0.3rem">{{ element.IXX }}</td>
+                                    <td style="padding:0.1rem 0.3rem">{{ element.IP }}</td>
+                                    <td style="padding:0.1rem 0.3rem">{{ element.TypeReg }}</td>
+                                    <td style="padding:0.1rem 0.3rem">{{ element.PBV_steps_UP }}</td>
+                                    <td style="padding:0.1rem 0.3rem">{{ element.PBV_steps_DOWN }}</td>
+                                    <td style="padding:0.1rem 0.3rem">{{ element.PBV_percent }}</td>
+                                    <td style="padding:0.1rem 0.3rem">{{ element.RegulationFull }}</td>
+                                    <td style="padding:0.1rem 0.3rem">{{ element.Length }}</td>
+                                    <td style="padding:0.1rem 0.3rem">{{ element.Width }}</td>
+                                    <td style="padding:0.1rem 0.3rem">{{ element.Height }}</td>
+                                    <td style="padding:0.1rem 0.3rem">{{ element.LWH }}</td>
+                                    <td style="padding:0.1rem 0.3rem">{{ element.Weight }}</td>
+                                    <td style="padding:0.1rem 0.3rem">{{ element.TypeBKT }}</td>
+                                    <td style="padding:0.1rem 0.3rem">{{ element.ThermalProtectionCabinet }}</td>
+                                    <td style="padding:0.1rem 0.3rem">{{ element.Fuse }}</td>
+                                    <td style="padding:0.1rem 0.3rem">{{ element.OPN }}</td>
+                                    <td style="padding:0.1rem 0.3rem">{{ element.Rinks }}</td>
+                                    <td style="padding:0.1rem 0.3rem">{{ element.VibrationIsolators }}</td>
+                                    <td style="padding:0.1rem 0.3rem">{{ element.TypeOfVentilation }}</td>
+                                    <td style="padding:0.1rem 0.3rem">{{ element.Ventilation }}</td>
+
+                                </tr>
+
+                            </template>
+                        </tbody>
+                        
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@* <input :list="`apliT-option-${typeParam.id}-0`"
+       class="form-control form-control-sm h-auto">
+<datalist :id="`apliT-option-${typeParam.id}-0`">
+    <option v-for="param in typeParam.params">
+        {{ param.value }}
+    </option>
+</datalist> *@

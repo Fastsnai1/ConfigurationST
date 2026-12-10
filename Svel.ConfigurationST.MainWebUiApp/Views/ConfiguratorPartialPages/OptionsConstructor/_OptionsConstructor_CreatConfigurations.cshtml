@@ -1,0 +1,89 @@
+﻿<div class="mb-1 card">
+    <div class="card-body card-params-block">
+        <div class="row ml-1 mr-1 mt-3">
+            <div class="col">
+                <ul class="tabs-animated-shadow nav-justified tabs-animated nav">
+                    <li class="nav-item  mb-0">
+                        <a role="tab" class="nav-link active" id="tab-c-0" data-toggle="tab" href="#tab-animated-0">
+                            <span>Создание конфигураций</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="tab-content">
+            <div class="tab-pane active" role="tabpanel">
+                <div class="container-fluid p-0">
+                    <table class="mb-0 table table-sm table-hover table-bordered-param-block">
+                        <thead>
+                            <tr>
+                                <th class="text-center"></th>
+                                <th class="text-center">Выбраный тип</th>
+                                <th class="text-center">вкл. / выкл.</th>
+                                <th class="text-center">Номер ЗИП</th>
+                                <th class="text-center">действие</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="info-cell">
+                                    Создать конфигурацию
+                                </td>
+                                <td class="info-cell">
+                                    <select class="form-control-sm form-control p-0"
+                                            v-model="createOptions.select.optionType" placeholder="выберите тип">
+                                        <option value="" selected></option>
+                                        <option v-for="param in compCtx.OptionConstBlocks.optionType"
+                                                :value="`${param.id}`">
+                                            {{ param.name }}
+                                        </option>
+                                    </select>
+                                </td>
+                                
+                                <td class="info-cell" style="white-space: nowrap;">
+                                    <select class="form-control-sm form-control p-0"
+                                            v-model="createOptions.create.addOrEx"
+                                            placeholder="+/-"
+                                            >
+                                        <option value="true" selected>включить</option>
+                                        <option value="false">исключить</option>
+                                    </select>
+                                </td>
+                                <td class="info-cell">
+                                    <select class="form-control-sm form-control p-0"
+                                            v-model="createOptions.select.optionZip" placeholder="выберите тип">
+                                        <option value="" selected></option>
+                                        <option v-for="param in getListMabeOptionZip()"
+                                                :value="`${param.id}`">
+                                            {{ param.optionName.name }} № {{ param.designation }}
+                                        </option>
+                                    </select>
+                                </td>
+                                <td class="info-cell" style="white-space: nowrap">
+                                    <button v-on:click="addConfigurationToBD()" 
+                                        type="button" class="btn-shadow mr-1 btn btn-warning btn-sm"
+                                        data-toggle="tooltip tab" data-placement="top" 
+                                        title="Добавить новую запись">
+                                        <i class="pe-7s-plus"> </i>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<datalist :id="`options-ov`">
+    <option v-for="param in compCtx.Configurations">
+        {{ param.productName }}
+    </option>
+</datalist>
+@* <input :list="`apliT-option-${typeParam.id}-0`"
+       class="form-control form-control-sm h-auto">
+<datalist :id="`apliT-option-${typeParam.id}-0`">
+    <option v-for="param in typeParam.params">
+        {{ param.value }}
+    </option>
+</datalist> *@

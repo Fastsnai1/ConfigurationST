@@ -1,0 +1,11 @@
+@Svel.ConfigurationST.WebApiEndpoint_HostAddress = http://localhost:1101
+
+GET {{Svel.ConfigurationST.WebApiEndpoint_HostAddress}}/configurator-api/v1/application-tables/all
+Accept: application/json
+
+###
+
+GET {{Svel.ConfigurationST.WebApiEndpoint_HostAddress}}/configurator-api/v1/options-constructor/blocks
+Accept: application/json
+
+###
