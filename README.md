@@ -1,0 +1,2 @@
+# ConfigurationST
+Дипломный проект
