@@ -32,6 +32,7 @@
     "ApplicationTables": "http://localhost:1101/configurator-api/v1/application-tables",
     "IntegrationZK": "http://localhost:1101/configurator-api/v1/intgr/zacazchik",
     "OptionsConstructor": "http://localhost:1101/configurator-api/v1/options-constructor",
-    "IntegrationCalc": "http://localhost:1101/configurator-api/v1/prices"
+    "IntegrationCalc": "http://localhost:1101/configurator-api/v1/prices",
+    "XmlStorage": "http://localhost:1101/configurator-api/v1/storage"
   }
 }
