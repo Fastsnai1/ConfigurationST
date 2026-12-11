@@ -167,18 +167,34 @@ internal static class Program
         await InsertFilteredAsync<PossibleConfiguration>(db, seedDir, "PossibleConfiguration",
             p => configurationIds.Contains(p.ConfigurationFk) && optionZipIds.Contains(p.OptionZipFk), p => p.Id);
 
-        // Реестр ОВ (400 записей) из экспорта Oracle-представления
-        var ovFile = Directory.GetFiles(dataDir, "OV_CT_REESTR_OIT_VIEW_*.json").FirstOrDefault();
-        if (ovFile == null)
+        // Реестр ОВ: загружаются все файлы экспорта (OV_CT_REESTR_OIT_VIEW_*.json),
+        // дедупликация по NumberOV — приоритет у первого файла
+        var ovFiles = Directory.GetFiles(dataDir, "OV_CT_REESTR_OIT_VIEW_*.json").OrderBy(f => f).ToArray();
+        if (ovFiles.Length == 0)
         {
-            Console.Error.WriteLine("Не найден файл экспорта реестра ОВ (OV_CT_REESTR_OIT_VIEW_*.json).");
+            Console.Error.WriteLine("Не найдены файлы экспорта реестра ОВ (OV_CT_REESTR_OIT_VIEW_*.json).");
             return 1;
         }
-        var ovRecords = LoadOvRecords(ovFile);
+        var seenNumberOv = new HashSet<string>(StringComparer.Ordinal);
+        var ovRecords = new List<TransformerView>();
+        foreach (var ovFile in ovFiles)
+        {
+            var fileRecords = LoadOvRecords(ovFile);
+            var added = 0;
+            foreach (var record in fileRecords)
+            {
+                if (record.NumberOV == null || seenNumberOv.Add(record.NumberOV))
+                {
+                    ovRecords.Add(record);
+                    added++;
+                }
+            }
+            Console.WriteLine($"OV {Path.GetFileName(ovFile)}: {fileRecords.Count} записей, добавлено новых {added}");
+        }
         db.TransformerView.AddRange(ovRecords);
         await db.SaveChangesAsync();
         db.ChangeTracker.Clear();
-        Console.WriteLine($"TransformerView: {ovRecords.Count} записей");
+        Console.WriteLine($"TransformerView: всего {ovRecords.Count} записей");
 
         // Прайс-лист из xlsx
         var priceFile = Path.Combine(dataDir, "price.xlsx");
