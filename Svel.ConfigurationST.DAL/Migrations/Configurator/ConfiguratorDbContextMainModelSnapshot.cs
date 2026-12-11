@@ -407,6 +407,65 @@ namespace Svel.ConfigurationST.DAL.Migrations.Configurator
                     b.ToTable("PriceList");
                 });
 
+            modelBuilder.Entity("Svel.ConfigurationST.Entities.Identity.AppRole", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
+
+                    b.ToTable("AppRole", (string)null);
+                });
+
+            modelBuilder.Entity("Svel.ConfigurationST.Entities.Identity.AppUser", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("DisplayName")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("PasswordHash")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("UserName")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserName")
+                        .IsUnique();
+
+                    b.ToTable("AppUser", (string)null);
+                });
+
+            modelBuilder.Entity("Svel.ConfigurationST.Entities.Identity.AppUserRole", b =>
+                {
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("RoleId")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("UserId", "RoleId");
+
+                    b.HasIndex("RoleId");
+
+                    b.ToTable("AppUserRole", (string)null);
+                });
+
             modelBuilder.Entity("Svel.Integration.Zacazchik.Models.TransformerView", b =>
                 {
                     b.Property<Guid>("Id")
@@ -758,6 +817,25 @@ namespace Svel.ConfigurationST.DAL.Migrations.Configurator
                     b.Navigation("ZipMaterial");
                 });
 
+            modelBuilder.Entity("Svel.ConfigurationST.Entities.Identity.AppUserRole", b =>
+                {
+                    b.HasOne("Svel.ConfigurationST.Entities.Identity.AppRole", "Role")
+                        .WithMany("UserRoles")
+                        .HasForeignKey("RoleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Svel.ConfigurationST.Entities.Identity.AppUser", "User")
+                        .WithMany("UserRoles")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Role");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("Svel.ConfigurationST.Entities.Configurator.Conf_Dir_Param", b =>
                 {
                     b.Navigation("Rule");
@@ -810,6 +888,16 @@ namespace Svel.ConfigurationST.DAL.Migrations.Configurator
             modelBuilder.Entity("Svel.ConfigurationST.Entities.Configurator.OptionsConstructor.ZipMaterial", b =>
                 {
                     b.Navigation("ZipColections");
+                });
+
+            modelBuilder.Entity("Svel.ConfigurationST.Entities.Identity.AppRole", b =>
+                {
+                    b.Navigation("UserRoles");
+                });
+
+            modelBuilder.Entity("Svel.ConfigurationST.Entities.Identity.AppUser", b =>
+                {
+                    b.Navigation("UserRoles");
                 });
 #pragma warning restore 612, 618
         }

@@ -27,8 +27,9 @@ namespace Svel.ConfigurationST.DAL
             var dir = new DirectoryInfo(AppContext.BaseDirectory);
             while (dir != null)
             {
-                if (File.Exists(Path.Combine(dir.FullName, "Sol.slnx"))
-                    || Directory.Exists(Path.Combine(dir.FullName, "Svel.SolutionConf")))
+                if (File.Exists(Path.Combine(dir.FullName, "ConfigurationST.slnx"))
+                    || File.Exists(Path.Combine(dir.FullName, "Sol.slnx"))
+                    || Directory.Exists(Path.Combine(dir.FullName, ".git")))
                 {
                     return dir.FullName;
                 }

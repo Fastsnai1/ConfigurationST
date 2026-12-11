@@ -23,6 +23,7 @@ namespace Svel.ConfigurationST.DAL
 
             ConfigureConfiguratorDbStructure(modelBuilder);
             ConfigureOptionsConstructorDbStructure(modelBuilder);
+            ConfigureIdentityDbStructure(modelBuilder);
         }
 
         public async Task<int> SaveChangesAsync() => await base.SaveChangesAsync();
