@@ -232,10 +232,14 @@ namespace Svel.ConfigurationST.WebApiEndpoint.Controllers.Configurator
                     }
                 }
 
-                resultList = await query.Take(30)
+                // Группировка выполняется на стороне C#: EF Core (SQLite) транслирует
+                // GroupBy + First() в коррелированный подзапрос и возвращает null-элементы,
+                // что роняет рендер Vue (null.TypeTransformer). Поведение как на InMemory.
+                var rawList = await query.Take(30).ToListAsync();
+                resultList = rawList
                     .GroupBy(x => new { x.NumberOV, x.NumberTS, x.RequestNumber })
                     .Select(g => g.First())
-                    .ToArrayAsync();
+                    .ToArray();
                 return Ok(resultList);
             }
             catch (Exception e)
