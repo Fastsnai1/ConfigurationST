@@ -9,14 +9,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Content Include="..\..\Settings\settings.Development.json" Link="Settings\settings.Development.json">
+    <Content Include="..\Settings\settings.json" Link="Settings\settings.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="..\..\Settings\settings.Local.json" Link="Settings\settings.Local.json">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="..\..\Settings\settings.Production.json" Link="Settings\settings.Production.json">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
   </ItemGroup>
 

@@ -12,7 +12,7 @@ namespace Svel.ConfigurationST.MainWebUiApp
         {
             var builder = WebApplication.CreateBuilder(args);
             builder.Configuration.SetBasePath(Path.Combine(AppContext.BaseDirectory, "Settings"));
-            builder.Configuration.AddJsonFile($"settings.{builder.Environment.EnvironmentName}.json", false);
+            builder.Configuration.AddJsonFile("settings.json", false);
             builder.Services.Configure<ProTransApiResources>(builder.Configuration.GetSection(nameof(ProTransApiResources)));
             builder.Services.Configure<ConfiguratorApiResources>(builder.Configuration.GetSection(nameof(ConfiguratorApiResources)));
 

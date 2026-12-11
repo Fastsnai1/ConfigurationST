@@ -30,7 +30,6 @@ namespace Svel.ConfigurationST.WebApiEndpoint
                 cfgSetup.CfgBasePath = Path.Combine(AppContext.BaseDirectory, "Settings");
                 cfgSetup.CfgFiles = [
                     ("settings.json", false),
-                    ($"settings.{builder.Environment.EnvironmentName}.json", false),
                     ];
             })
             .SetupSerilogDefaults()
@@ -49,10 +48,9 @@ namespace Svel.ConfigurationST.WebApiEndpoint
 
             app.SetupPipelineDefaults(_swaggerSettings, _corsPolicyName);
 
-            // TEMP: автоматическое применение миграций в dev-окружении, удалить после стабилизации
-            if (app.Environment.IsDevelopment())
+            // Применение миграций SQLite (идемпотентно): создаёт data/configurator.db при первом запуске
+            using (var scope = app.Services.CreateScope())
             {
-                using var scope = app.Services.CreateScope();
                 var db = scope.ServiceProvider.GetRequiredService<ConfiguratorDbContextMain>();
                 await db.Database.MigrateAsync();
             }

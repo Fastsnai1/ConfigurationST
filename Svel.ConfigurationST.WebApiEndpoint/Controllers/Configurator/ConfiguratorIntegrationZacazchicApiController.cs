@@ -1,6 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using Svel.Integration.Zacazchik;
 using Svel.Integration.Zacazchik.Models;
 using Svel.ConfigurationST.DAL;
 using System.Net.Mime;
@@ -15,10 +14,10 @@ namespace Svel.ConfigurationST.WebApiEndpoint.Controllers.Configurator
     [Route("configurator-api/v1/intgr/zacazchik")]
     public class ConfiguratorIntegrationZacazchicApiController : ControllerBase
     {
-        private readonly ViewCTInMamoryContext _dbCtx;
+        private readonly ConfiguratorDbContextMain _dbCtx;
 
         /// <summary></summary>
-        public ConfiguratorIntegrationZacazchicApiController(ViewCTInMamoryContext dbCtx)
+        public ConfiguratorIntegrationZacazchicApiController(ConfiguratorDbContextMain dbCtx)
         {
             _dbCtx = dbCtx;
         }
@@ -28,15 +27,7 @@ namespace Svel.ConfigurationST.WebApiEndpoint.Controllers.Configurator
         {
             try
             {
-                IEnumerable<TransformerView>? result = _dbCtx.TransformerView.Take(50).ToList();
-                if (result.Count() < 49)
-                {
-                    var repo = new ZacazchikRepo();
-                    result = repo.GetZakazchikView(repo._query50).Result;
-                }
-                //var test = _dbCtx.Conf_Param.AsQueryable();
-                //test = test.Where(e => e.Value == "20").AsQueryable();
-                //var res = test.ToArray();
+                IEnumerable<TransformerView>? result = await _dbCtx.TransformerView.Take(50).ToListAsync();
                 return Ok(result);
             }
             catch (Exception e)
@@ -50,18 +41,7 @@ namespace Svel.ConfigurationST.WebApiEndpoint.Controllers.Configurator
         {
             try
             {
-                IEnumerable<TransformerView>? result = _dbCtx.TransformerView.Take(40).ToList();
-                if (result.Count() < 39)
-                {
-                    var repo = new ZacazchikRepo();
-                    var fullView = repo.GetZakazchikView().Result;
-                    if (fullView != null)
-                    {
-                        _dbCtx.TransformerView.AddRange(fullView);
-                        _dbCtx.SaveChanges();
-                    }
-                }
-
+                await _dbCtx.TransformerView.Take(40).ToListAsync();
                 return Ok("good!");
             }
             catch (Exception e)
@@ -252,10 +232,10 @@ namespace Svel.ConfigurationST.WebApiEndpoint.Controllers.Configurator
                     }
                 }
 
-                resultList = query.Take(30)
+                resultList = await query.Take(30)
                     .GroupBy(x => new { x.NumberOV, x.NumberTS, x.RequestNumber })
                     .Select(g => g.First())
-                    .ToArray();
+                    .ToArrayAsync();
                 return Ok(resultList);
             }
             catch (Exception e)

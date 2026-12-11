@@ -7,17 +7,13 @@ namespace Svel.ConfigurationST.WebApiEndpoint.Extensions
     {
         public static WebApplicationBuilder AddConfiguratorCore(this WebApplicationBuilder builder)
         {
+            var connectionString = builder.Configuration.GetConnectionString("ConfiguratorDb")
+                ?? throw new NotSupportedException("В конфигурации приложения не найдена строка подключения ConfiguratorDb");
+
             builder.Services.AddDbContext<ConfiguratorDbContextMain>(optionsBuilder =>
             {
-                optionsBuilder.UseSqlServer(builder.Configuration.GetConnectionString("ProTransDb"), sqlServerOptions =>
-                {
-                    sqlServerOptions.MigrationsAssembly(ConfiguratorDbContextMain.MIGR_ASSEMBLY);
-                    sqlServerOptions.MigrationsHistoryTable(ConfiguratorDbContextMain.MIGR_TBL, ConfiguratorDbContextMain.DB_SCHEME);
-                });
+                optionsBuilder.UseSqlite(DbPathResolver.Resolve(connectionString));
             });
-
-            builder.Services.AddDbContext<ViewCTInMamoryContext>(options =>
-                options.UseInMemoryDatabase("View_CT"));
 
             return builder;
         }

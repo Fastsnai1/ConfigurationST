@@ -2,7 +2,6 @@
 using System;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
-using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using Svel.ConfigurationST.DAL;
@@ -12,74 +11,69 @@ using Svel.ConfigurationST.DAL;
 namespace Svel.ConfigurationST.DAL.Migrations.Configurator
 {
     [DbContext(typeof(ConfiguratorDbContextMain))]
-    [Migration("20260604092415_new_table_pricetype")]
-    partial class new_table_pricetype
+    [Migration("20261210094346_InitialSqlite")]
+    partial class InitialSqlite
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
-            modelBuilder
-                .HasDefaultSchema("configurator")
-                .HasAnnotation("ProductVersion", "10.0.7")
-                .HasAnnotation("Relational:MaxIdentifierLength", 128);
-
-            SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
+            modelBuilder.HasAnnotation("ProductVersion", "10.0.7");
 
             modelBuilder.Entity("Svel.ConfigurationST.Entities.Configurator.Conf_Dir_Param", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("ElementNumberOV")
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("IdDirZK")
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("TEXT");
 
                     b.Property<Guid>("TypeParamFK")
-                        .HasColumnType("uniqueidentifier");
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("Value")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("TEXT");
 
                     b.HasKey("Id");
 
                     b.HasIndex("TypeParamFK");
 
-                    b.ToTable("Conf_Param", "configurator");
+                    b.ToTable("Conf_Param");
                 });
 
             modelBuilder.Entity("Svel.ConfigurationST.Entities.Configurator.Conf_Dir_Rule", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
+                        .HasColumnType("TEXT");
 
                     b.Property<Guid>("SelectParamFK")
-                        .HasColumnType("uniqueidentifier");
+                        .HasColumnType("TEXT");
 
                     b.HasKey("Id");
 
                     b.HasIndex("SelectParamFK")
                         .IsUnique();
 
-                    b.ToTable("Conf_Rule", "configurator");
+                    b.ToTable("Conf_Rule");
                 });
 
             modelBuilder.Entity("Svel.ConfigurationST.Entities.Configurator.Conf_Dir_RuleCondition", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
+                        .HasColumnType("TEXT");
 
                     b.Property<Guid>("ParentParamFK")
-                        .HasColumnType("uniqueidentifier");
+                        .HasColumnType("TEXT");
 
                     b.Property<Guid>("RuleFk")
-                        .HasColumnType("uniqueidentifier");
+                        .HasColumnType("TEXT");
 
                     b.HasKey("Id");
 
@@ -87,109 +81,109 @@ namespace Svel.ConfigurationST.DAL.Migrations.Configurator
 
                     b.HasIndex("RuleFk");
 
-                    b.ToTable("Conf_RuleCondition", "configurator");
+                    b.ToTable("Conf_RuleCondition");
                 });
 
             modelBuilder.Entity("Svel.ConfigurationST.Entities.Configurator.Conf_Dir_TypeParam", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
+                        .HasColumnType("TEXT");
 
                     b.Property<bool>("IsInputParam")
-                        .HasColumnType("bit");
+                        .HasColumnType("INTEGER");
 
                     b.Property<bool>("IsRequiredParameter")
-                        .HasColumnType("bit");
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("MeasurementUnit")
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("TEXT");
 
                     b.Property<int>("Position")
-                        .HasColumnType("int");
+                        .HasColumnType("INTEGER");
 
                     b.Property<Guid>("TypeValueFK")
-                        .HasColumnType("uniqueidentifier");
+                        .HasColumnType("TEXT");
 
                     b.HasKey("Id");
 
                     b.HasIndex("TypeValueFK");
 
-                    b.ToTable("Conf_TypeParam", "configurator");
+                    b.ToTable("Conf_TypeParam");
                 });
 
             modelBuilder.Entity("Svel.ConfigurationST.Entities.Configurator.Conf_Dir_TypeValue", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("TEXT");
 
                     b.HasKey("Id");
 
-                    b.ToTable("Conf_TypeValue", "configurator");
+                    b.ToTable("Conf_TypeValue");
                 });
 
             modelBuilder.Entity("Svel.ConfigurationST.Entities.Configurator.OptionsConstructor.Configuration", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("ClassEffect")
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("ConnectionGroup")
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("TEXT");
 
                     b.Property<double>("Frequency")
-                        .HasColumnType("float");
+                        .HasColumnType("REAL");
 
                     b.Property<string>("GroupTrans")
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("TEXT");
 
                     b.Property<bool>("IsReadyToWork")
-                        .HasColumnType("bit");
+                        .HasColumnType("INTEGER");
 
                     b.Property<int>("PhasesQuantity")
-                        .HasColumnType("int");
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("Power")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("TEXT");
 
                     b.Property<Guid?>("PriceTypeFk")
-                        .HasColumnType("uniqueidentifier");
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("ProductName")
                         .IsRequired()
-                        .HasColumnType("nvarchar(450)");
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("RegulationFull")
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("TypeReg")
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("UK")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("VoltagePrimary")
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("VoltageSecondary")
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("WindingsMaterialFull")
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("TEXT");
 
                     b.HasKey("Id");
 
@@ -198,87 +192,87 @@ namespace Svel.ConfigurationST.DAL.Migrations.Configurator
                     b.HasIndex("ProductName")
                         .IsUnique();
 
-                    b.ToTable("Configuration", "configurator");
+                    b.ToTable("Configuration");
                 });
 
             modelBuilder.Entity("Svel.ConfigurationST.Entities.Configurator.OptionsConstructor.OptionName", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("ElementNumberOV")
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("nvarchar(450)");
+                        .HasColumnType("TEXT");
 
                     b.Property<Guid>("OptionTypeFk")
-                        .HasColumnType("uniqueidentifier");
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("ShortName")
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("TEXT");
 
                     b.HasKey("Id");
 
                     b.HasIndex("OptionTypeFk", "Name")
                         .IsUnique();
 
-                    b.ToTable("OptionName", "configurator");
+                    b.ToTable("OptionName");
                 });
 
             modelBuilder.Entity("Svel.ConfigurationST.Entities.Configurator.OptionsConstructor.OptionType", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
+                        .HasColumnType("TEXT");
 
                     b.Property<bool>("IsBool")
-                        .HasColumnType("bit");
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("nvarchar(450)");
+                        .HasColumnType("TEXT");
 
                     b.Property<int>("Position")
-                        .HasColumnType("int");
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("ShortName")
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("TEXT");
 
                     b.HasKey("Id");
 
                     b.HasIndex("Name")
                         .IsUnique();
 
-                    b.ToTable("OptionType", "configurator");
+                    b.ToTable("OptionType");
                 });
 
             modelBuilder.Entity("Svel.ConfigurationST.Entities.Configurator.OptionsConstructor.OptionZip", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
+                        .HasColumnType("TEXT");
 
                     b.Property<int>("ArtId")
-                        .HasColumnType("int");
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("Designation")
                         .IsRequired()
-                        .HasColumnType("nvarchar(450)");
+                        .HasColumnType("TEXT");
 
                     b.Property<bool>("IsVirtualZip")
-                        .HasColumnType("bit");
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("MeasurementUnit")
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("Name")
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("TEXT");
 
                     b.Property<Guid>("OptionNameFk")
-                        .HasColumnType("uniqueidentifier");
+                        .HasColumnType("TEXT");
 
                     b.HasKey("Id");
 
@@ -287,23 +281,23 @@ namespace Svel.ConfigurationST.DAL.Migrations.Configurator
 
                     b.HasIndex("OptionNameFk");
 
-                    b.ToTable("OptionZip", "configurator");
+                    b.ToTable("OptionZip");
                 });
 
             modelBuilder.Entity("Svel.ConfigurationST.Entities.Configurator.OptionsConstructor.PossibleConfiguration", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
+                        .HasColumnType("TEXT");
 
                     b.Property<bool>("AddOrExclude")
-                        .HasColumnType("bit");
+                        .HasColumnType("INTEGER");
 
                     b.Property<Guid>("ConfigurationFk")
-                        .HasColumnType("uniqueidentifier");
+                        .HasColumnType("TEXT");
 
                     b.Property<Guid>("OptionZipFk")
-                        .HasColumnType("uniqueidentifier");
+                        .HasColumnType("TEXT");
 
                     b.HasKey("Id");
 
@@ -311,55 +305,55 @@ namespace Svel.ConfigurationST.DAL.Migrations.Configurator
 
                     b.HasIndex("OptionZipFk");
 
-                    b.ToTable("PossibleConfiguration", "configurator");
+                    b.ToTable("PossibleConfiguration");
                 });
 
             modelBuilder.Entity("Svel.ConfigurationST.Entities.Configurator.OptionsConstructor.PriceType", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("Description")
                         .HasMaxLength(500)
-                        .HasColumnType("nvarchar(500)");
+                        .HasColumnType("TEXT");
 
                     b.Property<bool>("IsActive")
-                        .HasColumnType("bit");
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(150)
-                        .HasColumnType("nvarchar(150)");
+                        .HasColumnType("TEXT");
 
                     b.Property<int>("PriceTypeNumber")
-                        .HasColumnType("int");
+                        .HasColumnType("INTEGER");
 
                     b.HasKey("Id");
 
                     b.HasIndex("PriceTypeNumber")
                         .IsUnique();
 
-                    b.ToTable("PriceType", "configurator");
+                    b.ToTable("PriceType");
                 });
 
             modelBuilder.Entity("Svel.ConfigurationST.Entities.Configurator.OptionsConstructor.ZipColection", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
+                        .HasColumnType("TEXT");
 
                     b.Property<bool>("AddOrExclude")
-                        .HasColumnType("bit");
+                        .HasColumnType("INTEGER");
 
                     b.Property<Guid>("OptionZipFk")
-                        .HasColumnType("uniqueidentifier");
+                        .HasColumnType("TEXT");
 
                     b.Property<int>("Quantity")
-                        .HasColumnType("int");
+                        .HasColumnType("INTEGER");
 
                     b.Property<Guid>("ZipMaterialFk")
-                        .HasColumnType("uniqueidentifier");
+                        .HasColumnType("TEXT");
 
                     b.HasKey("Id");
 
@@ -368,31 +362,261 @@ namespace Svel.ConfigurationST.DAL.Migrations.Configurator
                     b.HasIndex("OptionZipFk", "ZipMaterialFk")
                         .IsUnique();
 
-                    b.ToTable("ZipColection", "configurator");
+                    b.ToTable("ZipColection");
                 });
 
             modelBuilder.Entity("Svel.ConfigurationST.Entities.Configurator.OptionsConstructor.ZipMaterial", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("Designation")
                         .IsRequired()
-                        .HasColumnType("nvarchar(450)");
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("MeasurementUnit")
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("Name")
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("TEXT");
 
                     b.HasKey("Id");
 
                     b.HasIndex("Designation")
                         .IsUnique();
 
-                    b.ToTable("ZipMaterial", "configurator");
+                    b.ToTable("ZipMaterial");
+                });
+
+            modelBuilder.Entity("Svel.Integration.Zacazchik.Models.TransformerView", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ClassEffect")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ClimaticPerformance")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ConnectionGroup")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int?>("ConnectionGroup_IdZK")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("CorrosionProtection")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("DateReg")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("DevelopmentTermKD")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ExecutionHVW")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int?>("ExecutionHVW_IdZK")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("ExecutionLVW")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int?>("ExecutionLVW_IdZK")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<double>("Frequency")
+                        .HasColumnType("REAL");
+
+                    b.Property<bool>("Fuse")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("GroupTrans")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Height")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("IP")
+                        .HasColumnType("TEXT");
+
+                    b.Property<double>("IXX")
+                        .HasColumnType("REAL");
+
+                    b.Property<int?>("IpsId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("LWH")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("LaborHours")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Length")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("NN_PROV_FULL")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("NumberGH")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("NumberOV")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("NumberTS")
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("OPN")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<double>("PBV_percent")
+                        .HasColumnType("REAL");
+
+                    b.Property<int>("PBV_steps_DOWN")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("PBV_steps_UP")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<double>("PKZ")
+                        .HasColumnType("REAL");
+
+                    b.Property<bool>("PR_SHIN")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<double>("PXX")
+                        .HasColumnType("REAL");
+
+                    b.Property<int>("ParallelCoilsQuantityHVW")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("ParallelCoilsQuantityLVW")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("PhasesQuantity")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("PlacementCategorycode")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Power")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("PowerFull")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Prefix")
+                        .HasColumnType("TEXT");
+
+                    b.Property<double?>("Price")
+                        .HasColumnType("REAL");
+
+                    b.Property<DateTime>("PriceIssueDate")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("PriceValidPeriod")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("PriceValidityPeriod")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("RAL")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("RegulationFull")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("RequestNumber")
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("Rinks")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("SeaLevel")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("SeismicStability")
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool?>("SetLVoutputBars")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("SourceType")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("SpecialConditions")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("TemperatureClasscode")
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("ThereIsConfiguration")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("ThermalProtectionCabinet")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("TypeBKT")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int?>("TypeBKT_IdZK")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<double>("TypeOfVentilation")
+                        .HasColumnType("REAL");
+
+                    b.Property<string>("TypeReg")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("TypeTransformer")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("UK")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("VID_PROD_TUID")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("VN_PROV_FULL")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Ventilation")
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("VibrationIsolators")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("VoltagePrimary")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("VoltageSecondary")
+                        .HasColumnType("TEXT");
+
+                    b.Property<double>("Weight")
+                        .HasColumnType("REAL");
+
+                    b.Property<double>("WeightOil")
+                        .HasColumnType("REAL");
+
+                    b.Property<string>("Width")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("WindingsMaterialFull")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("WindingsMaterialHVW")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("WindingsMaterialLVW")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("TransformerView");
                 });
 
             modelBuilder.Entity("Svel.ConfigurationST.Entities.Configurator.Conf_Dir_Param", b =>

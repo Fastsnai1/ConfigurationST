@@ -1,5 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using Microsoft.Data.SqlClient;
+using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Svel.ConfigurationST.Core.Configurator;
 using Svel.ConfigurationST.DAL;
@@ -18,13 +18,11 @@ namespace Svel.ConfigurationST.WebApiEndpoint.Controllers.Configurator
     public class ConfiguratorOptionsConstructorApiController : ControllerBase
     {
         private readonly ConfiguratorDbContextMain _dbCtx;
-        private readonly ViewCTInMamoryContext _dbView;
 
         /// <summary>Конструкторская часть добавления опций к ОВ</summary>
-        public ConfiguratorOptionsConstructorApiController(ConfiguratorDbContextMain dbCtx, ViewCTInMamoryContext dbView)
+        public ConfiguratorOptionsConstructorApiController(ConfiguratorDbContextMain dbCtx)
         {
             _dbCtx = dbCtx;
-            _dbView = dbView;
         }
         [HttpGet("chaeld-params")]
         public async Task<IActionResult?> ChaeldParams(Guid idParam)
@@ -64,7 +62,7 @@ namespace Svel.ConfigurationST.WebApiEndpoint.Controllers.Configurator
                 var innerException = ex.InnerException;
 
                 // Обработка для SQL Server (код ошибки 2627 или 2601)
-                if (innerException is SqlException sqlEx && (sqlEx.Number == 2627 || sqlEx.Number == 2601))
+                if (innerException is SqliteException sqlEx && sqlEx.SqliteErrorCode == 19)
                 {
                     return Conflict("Запись с такими уникальными данными уже существует.");
                 }
@@ -104,7 +102,7 @@ namespace Svel.ConfigurationST.WebApiEndpoint.Controllers.Configurator
                 var innerException = ex.InnerException;
 
                 // Обработка для SQL Server (код ошибки 2627 или 2601)
-                if (innerException is SqlException sqlEx && (sqlEx.Number == 2627 || sqlEx.Number == 2601))
+                if (innerException is SqliteException sqlEx && sqlEx.SqliteErrorCode == 19)
                 {
                     return Conflict("Запись с такими уникальными данными уже существует.");
                 }
@@ -153,7 +151,7 @@ namespace Svel.ConfigurationST.WebApiEndpoint.Controllers.Configurator
                 var innerException = ex.InnerException;
 
                 // Обработка для SQL Server (код ошибки 2627 или 2601)
-                if (innerException is SqlException sqlEx && (sqlEx.Number == 2627 || sqlEx.Number == 2601))
+                if (innerException is SqliteException sqlEx && sqlEx.SqliteErrorCode == 19)
                 {
                     return Conflict("Запись с такими уникальными данными уже существует.");
                 }
@@ -185,7 +183,7 @@ namespace Svel.ConfigurationST.WebApiEndpoint.Controllers.Configurator
                 var innerException = ex.InnerException;
 
                 // Обработка для SQL Server (код ошибки 2627 или 2601)
-                if (innerException is SqlException sqlEx && (sqlEx.Number == 2627 || sqlEx.Number == 2601))
+                if (innerException is SqliteException sqlEx && sqlEx.SqliteErrorCode == 19)
                 {
                     return Conflict("Запись с такими уникальными данными уже существует.");
                 }
@@ -228,7 +226,7 @@ namespace Svel.ConfigurationST.WebApiEndpoint.Controllers.Configurator
                 var innerException = ex.InnerException;
 
                 // Обработка для SQL Server (код ошибки 2627 или 2601)
-                if (innerException is SqlException sqlEx && (sqlEx.Number == 2627 || sqlEx.Number == 2601))
+                if (innerException is SqliteException sqlEx && sqlEx.SqliteErrorCode == 19)
                 {
                     return Conflict("Данный материал уже есть в ЗИП");
                 }
@@ -343,7 +341,7 @@ namespace Svel.ConfigurationST.WebApiEndpoint.Controllers.Configurator
         {
             try
             {
-                var ovView = await _dbView.TransformerView
+                var ovView = await _dbCtx.TransformerView
                     .FirstOrDefaultAsync(e => e.NumberOV == confBaseParam.ProductName);
                 if (ovView?.IP != "00")
                 {
@@ -443,7 +441,7 @@ namespace Svel.ConfigurationST.WebApiEndpoint.Controllers.Configurator
             _dbCtx.PossibleConfiguration.Remove(element);
             if (posConf != null)
             {
-                var ovView = await _dbView.TransformerView.FirstOrDefaultAsync(e => e.NumberOV == posConf.Configuration.ProductName);
+                var ovView = await _dbCtx.TransformerView.FirstOrDefaultAsync(e => e.NumberOV == posConf.Configuration.ProductName);
                 var conf = await _dbCtx.Configuration
                     .Include(e => e.PossibleConfigurations)
                     .ThenInclude(e => e.OptionZip)
