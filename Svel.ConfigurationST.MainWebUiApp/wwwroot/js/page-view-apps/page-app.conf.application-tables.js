@@ -1346,6 +1346,7 @@ export class ApplicationTablesCompPageApp extends PageViewModelInstanceAbstract 
 
                 //#region selectOV
                 isCanSelectedOV(OV) {
+                    return true
                     if (OV.Price != null && OV.Price != 0) {
                         return true;
                     }
