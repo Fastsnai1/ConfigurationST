@@ -6,5 +6,6 @@
         public string IntegrationZK { get; set; }
         public string OptionsConstructor { get; set; }
         public string IntegrationCalc { get; set; }
+        public string XmlStorage { get; set; }
     }
 }

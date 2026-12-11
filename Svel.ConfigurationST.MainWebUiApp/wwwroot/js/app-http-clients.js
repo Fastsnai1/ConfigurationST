@@ -149,7 +149,7 @@ window.HTTP_CLIENT = {
     CRM_REQUESTS: {
         baseAddr: window.apiResources.CrmRequests,
         baseProcessAddr: window.apiResources.CrmRequestsProcess,
-        baseTableTS_ZKAddr: "http://web63test:8080/RoutingService",
+        baseTableTS_ZKAddr: "",
         //[Obsolete] Перенесено в CrmRequestsClient
         // async changeStatus(requestId, stateFk, objToSend, idEngineer) {
         //     //определяем адрес на основании устанавливаемого статуса

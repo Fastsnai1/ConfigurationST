@@ -228,13 +228,11 @@ export const HttpClientConf = {
         },
     },
     IntegrationResponse: {
-        test1: "http://57-reports-1:1310/spp-api/v1/module/dry-trans-price-list/get-price-by-designation?designation=1%D0%AD%D0%A2.674.144.231-15.5&package=100000000",
-        test2: "http://57-reports-1:1310/spp-api/v1/module/dry-trans-price-list/get-price-by-designation",
         baseAddrCalc: apiResourcesConf.IntegrationCalc,
-        baseUnifiedPriceBaseApiUrl: 'https://protrans.svelnet.com/old-price',
+        baseStorageAddr: apiResourcesConf.XmlStorage,
         async checkZip(numberZip) {
             try {
-                var response = await fetch(`https://spp-intgr-api.svelnet.com/xml-storage/items-info/items-by-designation-mask?designationPart=${numberZip}`, {
+                var response = await fetch(`${this.baseStorageAddr}/items-by-designation-mask?designationPart=${numberZip}`, {
                     method: "GET",
                     credentials: 'include'
                 });
@@ -297,17 +295,15 @@ export const HttpClientConf = {
             }
         },
         async getPriceByDesignation(designation, packageType) {
-            return getBaseResponse(`${this.baseUnifiedPriceBaseApiUrl}/spp-api/v1/module/dry-trans-price-list/get-price-by-designation?designation=${designation}&package=${packageType}`, {
+            return getBaseResponse(`${this.baseAddrCalc}/get-price-by-designation?designation=${designation}&package=${packageType}`, {
                 method: "GET",
                 credentials: 'include'
-                //body: JSON.stringify(material),
             });
         },
         async getPriceBySpecification(queryData) {
-            return getBaseResponse(`${this.baseUnifiedPriceBaseApiUrl}/spp-api/v1/module/dry-trans-price-list/get-price-by-params?${queryData.slice(0, -1)}`, {
+            return getBaseResponse(`${this.baseAddrCalc}/get-price-by-params?${queryData.slice(0, -1)}`, {
                 method: "GET",
                 credentials: 'include'
-                //body: JSON.stringify(material),
             });
         },
     },

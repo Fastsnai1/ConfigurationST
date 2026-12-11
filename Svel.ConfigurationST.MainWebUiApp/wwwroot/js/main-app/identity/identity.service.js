@@ -270,8 +270,7 @@ export const IdentityService = {
 //#endregion
 
 // Автоматическая инициализация при загрузке модуля.
-// Отключено: ProTrans-идентичность (user-sign-in) конфигуратору не нужна и даёт 404 на новом API.
-// Для включения — раскомментировать:
-// IdentityService.initialize().catch(error => {
-//     logger.logErr('initialize', error, { message: 'Критическая ошибка инициализации' });
-// });
+// Локальный identity-API (cookie-аутентификация) — включено.
+IdentityService.initialize().catch(error => {
+    logger.logErr('initialize', error, { message: 'Ошибка инициализации identity' });
+});
