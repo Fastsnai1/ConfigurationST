@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/Settings/">
+    <File Path="Settings/settings.json" />
+  </Folder>
+  <Folder Name="/tools/">
+    <File Path="tools/Seeder/Seeder.csproj" />
+  </Folder>
+  <Project Path="Svel.ConfigurationST.Core/Svel.ConfigurationST.Core.csproj" />
+  <Project Path="Svel.ConfigurationST.DAL/Svel.ConfigurationST.DAL.csproj" />
+  <Project Path="Svel.ConfigurationST.Entities/Svel.ConfigurationST.Entities.csproj" />
+  <Project Path="Svel.ConfigurationST.MainWebUiApp/Svel.ConfigurationST.MainWebUiApp.csproj" />
+  <Project Path="Svel.ConfigurationST.Models/Svel.ConfigurationST.Models.csproj" />
+  <Project Path="Svel.ConfigurationST.WebApiEndpoint/Svel.ConfigurationST.WebApiEndpoint.csproj" />
+  <Project Path="Svel.Integration.Zacazchik.Models/Svel.Integration.Zacazchik.Models.csproj" />
+</Solution>

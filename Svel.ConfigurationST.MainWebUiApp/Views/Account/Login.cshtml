@@ -1,0 +1,85 @@
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Вход — Конфигуратор</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/css/bootstrap.min.css" />
+    <style>
+        body {
+            background: #f4f6f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: "Segoe UI", Roboto, sans-serif;
+        }
+        .login-card {
+            width: 100%;
+            max-width: 380px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 12px rgba(0,0,0,.12);
+            padding: 32px;
+        }
+        .login-card h1 {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+        .login-card .subtitle {
+            color: #6c757d;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+        .demo-hint {
+            margin-top: 18px;
+            padding-top: 14px;
+            border-top: 1px solid #e9ecef;
+            font-size: 12px;
+            color: #6c757d;
+        }
+        .demo-hint code { background: #f1f3f5; padding: 1px 5px; border-radius: 3px; }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+        <h1>Конфигуратор трансформаторов</h1>
+        <div class="subtitle">Войдите в систему для продолжения</div>
+
+        <form asp-action="Login" method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="returnUrl" value="@ViewData["ReturnUrl"]" />
+
+            <div class="mb-3">
+                <label class="form-label" for="userName">Логин</label>
+                <input class="form-control" id="userName" name="userName" autocomplete="username" required autofocus />
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="password">Пароль</label>
+                <input class="form-control" id="password" name="password" type="password" autocomplete="current-password" required />
+            </div>
+
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div class="alert alert-danger py-2" role="alert">
+                    @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                    {
+                        <div>@error.ErrorMessage</div>
+                    }
+                </div>
+            }
+
+            <button type="submit" class="btn btn-primary w-100">Войти</button>
+        </form>
+
+        <div class="demo-hint">
+            Демо-доступ: <code>admin / admin123</code><br />
+            Также: <code>executor / executor123</code>, <code>reviewer / reviewer123</code>
+        </div>
+    </div>
+</body>
+</html>

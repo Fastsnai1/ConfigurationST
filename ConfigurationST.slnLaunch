@@ -1,0 +1,19 @@
+[
+  {
+    "Name": "ConfigurationST (UI + API)",
+    "Projects": [
+      {
+        "Path": "Svel.ConfigurationST.WebApiEndpoint\\Svel.ConfigurationST.WebApiEndpoint.csproj",
+        "Action": "Start",
+        "DebugTarget": "http"
+      },
+      {
+        "Path": "Svel.ConfigurationST.MainWebUiApp\\Svel.ConfigurationST.MainWebUiApp.csproj",
+        "Action": "Start",
+        "DebugTarget": "http"
+      }
+    ],
+    "LaunchBrowser": true,
+    "LaunchUrl": "http://localhost:1100"
+  }
+]
