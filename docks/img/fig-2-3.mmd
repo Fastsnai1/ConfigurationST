@@ -1,0 +1,116 @@
+erDiagram
+    PriceType ||--o{ Configuration : "PriceTypeFk"
+    Configuration ||--o{ PossibleConfiguration : "ConfigurationFk"
+    OptionZip ||--o{ PossibleConfiguration : "OptionZipFk"
+    OptionType ||--o{ OptionName : "OptionTypeFk"
+    OptionName ||--o{ OptionZip : "OptionNameFk"
+    OptionZip ||--o{ ZipColection : "OptionZipFk"
+    ZipMaterial ||--o{ ZipColection : "ZipMaterialFk"
+    PriceList ||--o{ OptionZip : "Designation (цена)"
+    Conf_TypeValue ||--o{ Conf_TypeParam : "TypeValueFK"
+    Conf_TypeParam ||--o{ Conf_Param : "TypeParamFK"
+    Conf_Param ||--o{ Conf_Rule : "SelectParamFK"
+    Conf_Rule ||--o{ Conf_RuleCondition : "RuleFk"
+    Conf_Param ||--o{ Conf_RuleCondition : "ParentParamFK"
+
+    Configuration {
+        guid Id PK
+        string ProductName
+        bool IsReadyToWork
+        string Power
+        string UkVoltage
+        string VoltagePrimary
+        string VoltageSecondary
+        string WindingsMaterialFull
+        string ConnectionGroup
+        int PhasesQuantity
+        string ClassEffect
+        double Frequency
+        string GroupTrans
+        string TypeReg
+        string RegulationFull
+        guid PriceTypeFk FK
+    }
+    PriceType {
+        guid Id PK
+        int PriceTypeNumber UK
+        string Name
+        string Description
+        bool IsActive
+    }
+    OptionType {
+        guid Id PK
+        string Name UK
+        string ShortName
+        int Position
+        bool IsBool
+    }
+    OptionName {
+        guid Id PK
+        string Name
+        string ShortName
+        string ElementNumberOV
+        guid OptionTypeFk FK
+    }
+    OptionZip {
+        guid Id PK
+        string Name
+        string MeasurementUnit
+        int ArtId
+        bool IsVirtualZip
+        string Designation UK
+        guid OptionNameFk FK
+    }
+    ZipMaterial {
+        guid Id PK
+        string Name
+        string MeasurementUnit
+        string Designation UK
+    }
+    ZipColection {
+        guid Id PK
+        int Quantity
+        bool AddOrExclude
+        guid ZipMaterialFk FK
+        guid OptionZipFk FK
+    }
+    PossibleConfiguration {
+        guid Id PK
+        bool AddOrExclude
+        guid ConfigurationFk FK
+        guid OptionZipFk FK
+    }
+    PriceList {
+        int Id PK
+        string Designation UK
+        double Price
+    }
+    Conf_TypeValue {
+        guid Id PK
+        string Name
+    }
+    Conf_TypeParam {
+        guid Id PK
+        string Name
+        int Position
+        bool IsInputParam
+        bool IsRequiredParameter
+        string MeasurementUnit
+        guid TypeValueFK FK
+    }
+    Conf_Param {
+        guid Id PK
+        string Value
+        string IdDirZK
+        string ElementNumberOV
+        guid TypeParamFK FK
+    }
+    Conf_Rule {
+        guid Id PK
+        guid SelectParamFK FK
+    }
+    Conf_RuleCondition {
+        guid Id PK
+        guid RuleFk FK
+        guid ParentParamFK FK
+    }

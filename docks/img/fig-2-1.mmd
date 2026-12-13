@@ -1,0 +1,29 @@
+flowchart TB
+    PT["Тип цены<br/>(PriceType)"]
+    CFG["Базовая модель трансформатора<br/>(Configuration)"]
+    PC["Допустимая конфигурация<br/>(PossibleConfiguration)"]
+    OT["Тип опции<br/>(OptionType)"]
+    ON["Наименование опции<br/>(OptionName)"]
+    OZ["Опция / ЗИП<br/>(OptionZip)"]
+    ZC["Коллекция материалов<br/>(ZipColection)"]
+    ZM["Материал<br/>(ZipMaterial)"]
+    PL["Прайс-лист<br/>(PriceList)"]
+    TV["Тип значения<br/>(Conf_TypeValue)"]
+    TP["Тип параметра<br/>(Conf_TypeParam)"]
+    PR["Параметр<br/>(Conf_Param)"]
+    RL["Правило фильтра<br/>(Conf_Rule)"]
+    RC["Условие правила<br/>(Conf_RuleCondition)"]
+    PT -->|"1:N, PriceTypeFk"| CFG
+    CFG -->|"1:N, ConfigurationFk"| PC
+    OZ -->|"1:N, OptionZipFk"| PC
+    OT -->|"1:N, OptionTypeFk"| ON
+    ON -->|"1:N, OptionNameFk"| OZ
+    OZ -->|"1:N, OptionZipFk"| ZC
+    ZM -->|"1:N, ZipMaterialFk"| ZC
+    PL -.цена по обозначению (Designation).-> OZ
+    TV -->|"1:N, TypeValueFK"| TP
+    TP -->|"1:N, TypeParamFK"| PR
+    PR -->|"1:N, SelectParamFK"| RL
+    RL -->|"1:N, RuleFk"| RC
+    PR -->|"1:N, ParentParamFK"| RC
+    ZM ~~~ TV

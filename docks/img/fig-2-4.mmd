@@ -1,0 +1,23 @@
+flowchart TB
+    P["Svel.ConfigurationST.WebApiEndpoint<br/>Program.cs — точка входа"]
+    P --> E["Extensions<br/>настройка конфигурации, Serilog, CORS,<br/>контроллеров, Swagger, конвейера"]
+    P --> C1["ConfiguratorOptionsConstructorApiController<br/>(справочники и правила КО)"]
+    P --> C2["ConfiguratorApplicationTableApiConroller<br/>(таблицы приложения)"]
+    P --> C3["ConfiguratorIntegrationZacazchicApiController<br/>(интеграция с IPS, заявки)"]
+    P --> X["GlobalExceptionHandlingMiddleware<br/>(обработка ошибок)"]
+    C1 --> CORE
+    C2 --> CORE
+    C3 --> CORE
+    CORE["Svel.ConfigurationST.Core<br/>бизнес-логика"]
+    CORE --> CA["ConfiguratorAction<br/>статусы, обязательные опции"]
+    CORE --> PTR["PriceTypeResolver<br/>определение типа прайса"]
+    CA --> DAL
+    PTR --> DAL
+    C1 --> DAL
+    C2 --> DAL
+    DAL["Svel.ConfigurationST.DAL<br/>ConfiguratorDbContextMain<br/>(+ частичные классы, SqlMapping)"]
+    DAL --> SQLITE[("БД SQLite<br/>configurator.db")]
+    C3 --> INT["Svel.Integration.Zacazchik<br/>ZacazchikRepo, DefaultSqlRepo"]
+    INT --> ORA[("Oracle IPS<br/>DT.OV_CT_REESTR_OIT_VIEW")]
+    SDR["tools/Seeder<br/>импорт прайсов, seed-данные"] --> DAL
+    UI["Браузер: интерфейсы<br/>Vue / jQuery / Web Workers"] --> P

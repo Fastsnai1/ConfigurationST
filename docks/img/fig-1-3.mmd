@@ -1,0 +1,10 @@
+graph TB
+    PC1["Рабочие места менеджеров<br/>(браузер, интерфейс в CRM)"] --> CRM["CRM<br/>(Битрикс, доработанная)"]
+    PC2["Рабочие места конструкторов<br/>(браузер, интерфейс в ProTrans)"] --> PROTRANS["ProTrans<br/>(конструкторское ПО, веб)"]
+    PC3["Рабочие места ОФК<br/>(браузер + Excel)"] --> EX["Excel-прайсы ОФК"]
+    EX -.парсинг (ClosedXML).-> CFG["Конфигуратор<br/>(веб-приложение)"]
+    CRM -.iframe.-> CFG
+    PROTRANS -.iframe.-> CFG
+    CFG --> DB["Реляционная БД<br/>(SQLite)"]
+    CFG -- "SQL-запросы (Dapper)" --> IPS["IPS / Oracle<br/>DT.OV_CT_REESTR_OIT_VIEW"]
+    CFG -- "заявка (API, JSON)" --> CRM
