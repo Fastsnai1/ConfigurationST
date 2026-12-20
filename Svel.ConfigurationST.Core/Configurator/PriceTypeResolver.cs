@@ -30,11 +30,13 @@ namespace Svel.ConfigurationST.Core.Configurator
 
         /// <summary>
         /// Определяет номер прайса (1-5) для конфигурации.
-        /// Возвращает -1 и логирует ошибки, если конфигурация невалидна.
+        /// Возвращает -1 в двух случаях: конфигурация содержит некорректные данные
+        /// (детали — в GetErrorsMessage) либо конфигурация корректна, но не отнесена
+        /// ни к одному прайсу.
         /// </summary>
         public int DeterminePriceType(Configuration config)
         {
-            _errorsMessage = $"Параметры не подходят для прайса!";
+            _errorsMessage = "";
             if (config is null)
                 throw new ArgumentNullException(nameof(config));
 
@@ -42,9 +44,11 @@ namespace Svel.ConfigurationST.Core.Configurator
             var errors = ValidateForPriceEligibility(config);
             if (errors.Count > 0)
             {
+                // некорректные данные: диагностируем каждое поле, а не подменяем ошибку разбора нулём
+                _errorsMessage = "Некорректные данные конфигурации";
                 foreach (KeyValuePair<string, string> er in errors)
                 {
-                    _errorsMessage += $"(Название: {er.Key}, значение: {er.Value})";
+                    _errorsMessage += $": {er.Key} — {er.Value}";
                 }
                 return -1;
             }
@@ -78,6 +82,8 @@ namespace Svel.ConfigurationST.Core.Configurator
                 if (isAl && power >= 160) return 5;
             }
 
+            // корректная конфигурация, но ни одно из условий прайсов1-5 не выполнено
+            _errorsMessage = "Корректная конфигурация не отнесена ни к одному прайсу";
             return -1;
         }
 
@@ -128,6 +134,25 @@ namespace Svel.ConfigurationST.Core.Configurator
                 errors.Add("PhasesQuantity", config.PhasesQuantity.ToString());
             }
 
+            // Проверка 6: числовые поля — обязательны и должны разбираться как числа
+            if (string.IsNullOrWhiteSpace(config.Power))
+            {
+                errors["Power"] = "не заполнено";
+            }
+            else if (!TryParseDouble(config.Power, out _))
+            {
+                errors["Power"] = "не является числом: '" + config.Power + "'";
+            }
+
+            if (string.IsNullOrWhiteSpace(config.VoltagePrimary))
+            {
+                errors["VoltagePrimary"] = "не заполнено";
+            }
+            else if (!TryParseDouble(config.VoltagePrimary, out _))
+            {
+                errors["VoltagePrimary"] = "не является числом: '" + config.VoltagePrimary + "'";
+            }
+
             return errors;
         }
 
@@ -174,15 +199,27 @@ namespace Svel.ConfigurationST.Core.Configurator
             return material.Contains("Cu/Al", StringComparison.OrdinalIgnoreCase);
         }
 
-        private static double ParseDouble(string? value)
+        /// <summary>
+        /// Пытается разобрать строку как число (допускается запятая в качестве разделителя).
+        /// Возвращает false, если строка не является числом: вызывающий код обязан
+        /// диагностировать такую ошибку, а не подменять её нулём.
+        /// </summary>
+        private static bool TryParseDouble(string? value, out double result)
         {
-            if (string.IsNullOrWhiteSpace(value)) return 0;
+            result = 0;
+            if (string.IsNullOrWhiteSpace(value)) return false;
 
             // Заменяем запятую на точку для корректного парсинга в InvariantCulture
             var normalizedValue = value.Replace(',', '.');
 
             return double.TryParse(normalizedValue, NumberStyles.Any,
-                CultureInfo.InvariantCulture, out var result) ? result : 0;
+                CultureInfo.InvariantCulture, out result);
+        }
+
+        private static double ParseDouble(string? value)
+        {
+            TryParseDouble(value, out var result);
+            return result;
         }
 
         #endregion
